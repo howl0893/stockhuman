@@ -51,6 +51,7 @@ class Config:
     jitter: float = 0.0
     miss: float = 0.0
     field_scale: float = 1.0
+    turn_pitch: float = 0.475
 
 
 def setup(c):
@@ -121,6 +122,7 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
         and 0 <= c.miss < 1
         and c.jitter >= 0
         and c.field_scale > 0
+        and 0.45 <= c.turn_pitch <= 1
         and not (link and c.ideal_drive)
         and 0 < c.dt <= c.control
         and c.duration > 0
@@ -153,7 +155,7 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
     pos = np.vstack([start + c.offset * side, parked])
     initial = pos.copy()
     v = pos * 0
-    field = Fields(c.div, sites, c.gap, c.spacing, c.compact_winding)
+    field = Fields(c.div, sites, c.gap, c.spacing, c.compact_winding, c.turn_pitch)
     n = len(pos)
     idx = np.triu_indices(n, 1)
     mass = props[:, 2]
@@ -184,7 +186,11 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
     min_reserve = 1e6
     t_off = None
     dt = c.dt
-    interval = max(1, round((0.004 if segment is None else 0.016) / dt))
+    interval = (
+        1
+        if link and link.buffer
+        else max(1, round((0.004 if segment is None else 0.016) / dt))
+    )
     off_start = None
     final_time = c.duration + 0.5
     for k in range(int(round(final_time / dt)) + 1):
@@ -407,6 +413,7 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
                 c.div,
                 inset=reduced_inset(c.div) if c.compact_winding else 1.2,
                 resolution=32,
+                turn_pitch=c.turn_pitch,
             )
         ],
         events={label: round(at, 7) for label, at in events.items()},

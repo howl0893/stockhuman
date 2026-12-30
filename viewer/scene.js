@@ -546,6 +546,12 @@ export function loadScene(run, auto = false) {
   const ext = run.config.ring ? run.config.div : 0;
   for (let i = -ext; i <= N + ext; i++)
     for (let j = -ext; j <= N + ext; j++) {
+      if (
+        run.config.ring === "castle" &&
+        (j < 0 || j > N) &&
+        ((i * 350) / N < 225 || (i * 350) / N > 375)
+      )
+        continue;
       if (run.config.ring === "sides" && (j < 0 || j > N)) continue;
       const pair = run.config.compact_winding
         ? Math.abs((i + j) % 2)

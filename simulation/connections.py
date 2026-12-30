@@ -11,10 +11,12 @@ TRACE = 0.15
 GAP = 0.15
 
 
-def design(div, inset=1.2, shift=0.45, angle=0, resolution=144):
+def design(div, inset=1.2, shift=0.45, angle=0, resolution=144, turn_pitch=0.475):
     pitch = 50 / div
     radius = pitch - inset
-    turns = int((radius - 4) / 0.475)
+    turns = int((radius - 4) / turn_pitch)
+    if turns < 1:
+        raise ValueError("No complete winding turns")
     a = np.deg2rad(angle)
     rot = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
     t = np.linspace(0, turns, resolution * turns + 1)
@@ -29,9 +31,9 @@ def design(div, inset=1.2, shift=0.45, angle=0, resolution=144):
     return top, bottom
 
 
-def margins(div, inset, shift, angle, checker=False):
+def margins(div, inset, shift, angle, checker=False, turn_pitch=0.475):
     pitch = 50 / div
-    top, bottom = design(div, inset, shift, angle)
+    top, bottom = design(div, inset, shift, angle, turn_pitch=turn_pitch)
     pads = np.array([top[0], top[-1], bottom[-1]])
     pad_gap = trace_gap = same_gap = np.inf
 
@@ -96,9 +98,9 @@ def margins(div, inset, shift, angle, checker=False):
     )
 
 
-def circuit(div, resolution=96, return_depth=2.0, inset=1.2):
+def circuit(div, resolution=96, return_depth=2.0, inset=1.2, turn_pitch=0.475):
     """Close at a hypothetical local return plane below the pair, for field estimates."""
-    top, bottom = design(div, inset=inset, resolution=resolution)
+    top, bottom = design(div, inset=inset, resolution=resolution, turn_pitch=turn_pitch)
 
     def xyz(points, z):
         return np.column_stack([points, np.full(len(points), z)])

@@ -54,7 +54,24 @@ def obstacles(xy, r, key):
 def route(xy, r, key, end, ring):
     start = xy[key]
     obs = obstacles(xy, r, key)
-    if visible(start, end[None], *obs)[0]:
+
+    def clear(p, targets):
+        mask = visible(p, targets, *obs)
+        if ring == "castle":
+            # Allow endpoint scatter around the two outer ranks. Outside
+            # this band check both ends of each clipped straight segment.
+            for sign, boundary in ((-1, -2), (1, 352)):
+                a = sign * (p[1] - boundary)
+                b = sign * (targets[:, 1] - boundary)
+                if a > 0 and not 225 <= p[0] <= 375:
+                    return np.zeros_like(mask)
+                mask &= (b <= 0) | ((targets[:, 0] >= 225) & (targets[:, 0] <= 375))
+                crosses = (a > 0) != (b > 0)
+                x = p[0] + (targets[crosses, 0] - p[0]) * a / (a - b[crosses])
+                mask[crosses] &= (x >= 225) & (x <= 375)
+        return mask
+
+    if clear(start, end[None])[0]:
         return [end]
     points = np.array(
         list(product(range(-50, 401, 25) if ring else range(0, 351, 25), repeat=2)),
@@ -62,9 +79,15 @@ def route(xy, r, key, end, ring):
     )
     if ring == "sides":
         points = points[(points[:, 1] >= 0) & (points[:, 1] <= 350)]
-    a = points[visible(start, points, *obs)]
-    b = points[visible(end, points, *obs)]
-    common = a[visible(end, a, *obs)]
+    if ring == "castle":
+        # Transit extensions cover only the kingside. Keep storage on side strips.
+        points = points[
+            ((points[:, 1] >= 0) & (points[:, 1] <= 350))
+            | ((points[:, 0] >= 250) & (points[:, 0] <= 350))
+        ]
+    a = points[clear(start, points)]
+    b = points[clear(end, points)]
+    common = a[clear(end, a)]
     norm = lambda x: np.linalg.norm(x, axis=-1)
     if len(common):
         return [common[(norm(common - start) + norm(common - end)).argmin()], end]
@@ -72,7 +95,7 @@ def route(xy, r, key, end, ring):
         return None
     best = None
     for p in a:
-        q = b[visible(p, b, *obs)]
+        q = b[clear(p, b)]
         if len(q):
             costs = norm(p - start) + norm(q - p) + norm(q - end)
             i = costs.argmin()
@@ -163,7 +186,11 @@ class Layout:
                 else dst + (-8 if board.turn else 8)
             )
             slots = sorted(
-                (p for p in RING if self.ring != "sides" or 0 <= p[1] <= 350),
+                (
+                    p
+                    for p in RING
+                    if self.ring not in ("sides", "castle") or 0 <= p[1] <= 350
+                ),
                 key=lambda p: np.linalg.norm(p - xy[victim]),
             )
             if direct_storage:

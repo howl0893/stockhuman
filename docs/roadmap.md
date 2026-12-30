@@ -22,19 +22,20 @@ The project can fail through poor launch, excessive drift, impossible routing or
 | M2.3 | Versioned [JSON replays](replay.md) and standalone build | Add measured-source metadata, timestamps and missing-data handling before hardware integration |
 | M2.4 | Three.js board, five cameras, selectable pieces, copper layers and field displays | Preserve coasting and smooth pacing as secondary preferences within validated limits |
 | M2.5 | Synchronized plots, overlays, comparison and event jumps | Add measured-versus-estimated telemetry when real data exists |
-| M2.6 | 35 original replays plus 19 additions, [adaptive trials and paired latency checks](adaptive.md) | Extend to realistic sensing and thermal workloads |
+| M2.6 | 35 original replays plus 23 additions, [adaptive trials and paired latency checks](adaptive.md) | Extend to realistic sensing and thermal workloads |
 | M2.7 | [Persistent physics](sequences.md), cumulative heat, recorded failures, PGN mainlines and leg navigation | Verify longer games, bounded memory and recovery from interrupted transfers |
 | M2.8 | [Chess planning](sequences.md) with swept clearances, temporary relocation, castling, storage and en passant geometry | Compare curved and segmented paths. Exercise reserve inventory, undo and resets |
 | M2.9 | [Cordless model](cordless.md), 112 electrical and timing cases, reduced workloads, Power lab and three opening cross-checks | Fit discharge curves, refine supply transients, benchmark compute and sensing, simulate startup, sleep and faults |
 | M2.10 | [Enclosure, thermal and perimeter screen](enclosure.md), powered 20-ply line and bounded physical capture undo/reset | Compare placement, guarded battery bays, hot spots, alternate coverage and longer games |
+| M2.11 | [Castling lanes, 40 plies and supply response](decision-2026-12-29-review.md) | Force identical route choices across layouts and repeat with finite supply response |
 
 ## Next simulation backlog in execution order
 
-1. Close M1 risks in the [winding and cost comparison](architecture.md). Vary trace pitch and return routing, tile seams and perimeter coverage. Validate nonradial forces and coupling on the actual connection geometry.
+1. Close M1 risks in the [winding and cost comparison](architecture.md). Take the [0.51 and 0.54 mm candidates](decision-2026-12-29-review.md) through return routing, tile seams and tolerance stacks. Recompute marginal reserve trajectories with directional fields and mutual coupling.
 2. Expand the [jitter and mass screen](cordless.md) with delayed starts, correlated missed samples, wake-up, measured masses and off-center parked neighbors. Recheck marginal endpoints with shorter timesteps. Preserve the stringent parked-piece reserve.
 3. Rank capture slots by clear routes and thermal cost. Test restoration to logical centers across all openings with independent seed sets. Exercise both castling directions, en passant, promotion assistance, undo, reset and fault reconciliation.
 4. Increase from repeated moves to complete PGNs and resets. Publish leg, ply, sequence and unassisted game rates with denominators and uncertainty. Include thermal diffusion, sensing observability and acoustic risks in M3. Compare sparse edges, strips and manual storage before committing to a topology.
-5. Continue the [cordless decision](decision-2026-12-16-cordless.md) alongside feasibility work. Resolve pulse availability, passive heat flow, side-strip castling, usable charge window and stiffness before any battery optimization. At M3 require reviewed evidence for safety, cost, runtime, service access, coupling and shortfall handling. Preserve a no-build outcome if margins remain inadequate.
+5. Continue the [cordless decision](decision-2026-12-16-cordless.md) alongside feasibility work. Compare pulse trains, precharge, buffer packaging, passive heat flow, queenside castling, usable charge window and stiffness before any battery optimization. At M3 require reviewed evidence for safety, cost, runtime, service access, coupling and shortfall handling. Preserve a no-build outcome if margins remain inadequate.
 6. Only after separate release, M4 can characterize materials and establish pack and thermal measurement protocols. M5–M7 would verify first on instrumented samples, then integrated use, fault handling, wake, charging, storage and complete unassisted games.
 
 ## Later software milestone · Playable twin

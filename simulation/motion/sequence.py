@@ -34,7 +34,14 @@ class World:
             / c.div
         )
         self.grid = np.array(
-            [(i, j) for i in grid for j in grid if ring != "sides" or 0 <= j <= 350]
+            [
+                (i, j)
+                for i in grid
+                for j in grid
+                if ring not in ("sides", "castle")
+                or 0 <= j <= 350
+                or (ring == "castle" and 225 <= i <= 375)
+            ]
         )
         self.residual = {}
 
@@ -221,6 +228,7 @@ def main():
     p.add_argument("--recenter", action="store_true")
     perimeter = p.add_mutually_exclusive_group()
     perimeter.add_argument("--no-ring", action="store_true")
+    perimeter.add_argument("--castle-lanes", action="store_true")
     perimeter.add_argument("--side-strips", action="store_true")
     p.add_argument("--coast-factor", type=float, default=0.65)
     p.add_argument("--channels", type=int, default=9)
@@ -244,7 +252,7 @@ def main():
         replace(
             DEFAULT, coast_factor=a.coast_factor, channels=a.channels, profile=a.profile
         ),
-        "sides" if a.side_strips else not a.no_ring,
+        "castle" if a.castle_lanes else "sides" if a.side_strips else not a.no_ring,
         small_first=a.small_first,
         recenter=a.recenter,
         direct_storage=a.direct_storage,

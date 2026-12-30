@@ -5,7 +5,10 @@ from .system import Pack, demand
 
 
 class Link:
-    def __init__(self, spec):
+    def __init__(self, spec, buffer=None):
+        if buffer and (not spec.regulated or spec.external_w):
+            raise ValueError("Buffer requires cordless regulated supply")
+        self.buffer = buffer
         self.pack = Pack(spec)
         self.peak_request = 0.0
         self.last = None
@@ -27,6 +30,8 @@ class Link:
             return nxt, demand(s, "motion", copper, driver, exchange)
 
         rail = c.supply if s.regulated else min(c.supply, v)
+        if self.buffer:
+            rail = self.buffer.voltage(rail)
         nxt, d = trial(rail)
         if not s.regulated:
             for _ in range(4):
@@ -36,6 +41,10 @@ class Link:
                 rail = max(0, min(c.supply, v - current * r))
                 nxt, d = trial(rail)
         self.peak_request = max(self.peak_request, d["input"])
+        if self.buffer:
+            source = self.buffer.predict(d, limit, dt)
+            if d["nextRail"] < 0.90 * c.supply:
+                p.fault = "bus undervoltage"
         sample = p.sample(d, dt, rail)
         if sample is None:
             # Stop at the rejected command. No fictional post-trip trajectory.
@@ -46,7 +55,7 @@ class Link:
                 current=0.0,
                 watts=0.0,
                 peak=p.peak,
-                rail=0.0,
+                rail=rail if self.buffer else 0.0,
                 used=p.used,
                 remaining=max(0, p.energy - s.reserve * p.capacity),
                 cellLoss=0.0,
@@ -57,6 +66,8 @@ class Link:
                 seconds=0.0
             )
         else:
+            if self.buffer:
+                self.buffer.accept(d, source, sample["seconds"])
             self.last = sample
             self.returned += max(0, -d["exchange"]) * sample["seconds"]
         self.last.update(fault=p.fault, limit=limit, returnedJ=self.returned)

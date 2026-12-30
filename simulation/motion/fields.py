@@ -8,8 +8,8 @@ from simulation.pairs import pair
 
 
 @lru_cache(None)
-def lookup(div, gap, spacing, inset=1.2):
-    wire = circuit(div, inset=inset)
+def lookup(div, gap, spacing, inset=1.2, turn_pitch=0.475):
+    wire = circuit(div, inset=inset, turn_pitch=turn_pitch)
     radii = np.arange(0, 101, spacing)
     responses = []
     for layer in range(4):
@@ -42,9 +42,11 @@ def reduced_inset(div):
 
 
 class Fields:
-    def __init__(self, div, sites, gap=2.7, spacing=0.5, compact=False):
+    def __init__(
+        self, div, sites, gap=2.7, spacing=0.5, compact=False, turn_pitch=0.475
+    ):
         self.table, self.R = lookup(
-            div, gap, spacing, reduced_inset(div) if compact else 1.2
+            div, gap, spacing, reduced_inset(div) if compact else 1.2, turn_pitch
         )
         self.spacing = spacing
         self.sites = sites

@@ -29,6 +29,13 @@ export function electric(b) {
     ["Pack / peak", fmt(b.watts) + " / " + fmt(b.peak) + " W"],
     ["Net depletion", fmt(b.used, 6) + " Wh"],
     ["Actuator rail", fmt(b.rail) + " V"],
+    ...(b.capUF
+      ? [
+          ["Link · " + fmt(b.capUF, 0) + " µF", fmt(1000 * b.bufferJ) + " mJ"],
+          ["Source / load", fmt(b.sourceW) + " / " + fmt(b.loadW) + " W"],
+          ["Predicted next rail", fmt(b.nextRail, 3) + " V"],
+        ]
+      : []),
     ["Copper / driver", fmt(b.copper) + " / " + fmt(b.driver) + " W"],
     [
       "Conversion",

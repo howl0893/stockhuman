@@ -1,9 +1,8 @@
-const { loadScene, select, setCamera, material, draw } = await import(
-  "scene"
-).catch(async (e) => {
-  console.warn(e);
-  return import("flat");
-});
+const { loadScene, select, setCamera, material, draw } =
+  await import("scene").catch(async (e) => {
+    console.warn(e);
+    return import("flat");
+  });
 const $ = (id) => document.getElementById(id);
 const option = (id, text, value) => $(id).add(new Option(text, value));
 const fmt = (n, d = 2) => (!Number.isFinite(n) ? "—" : n.toFixed(d));
@@ -48,6 +47,7 @@ const runs = [
   ...(await available("runs/sequences.json")),
   ...(await available("runs/powered.json")),
   ...(await available("runs/coverage.json")),
+  ...(await available("runs/review.json")),
 ];
 let sequence = null,
   legs = [],
@@ -260,7 +260,12 @@ async function load(i) {
       button.title = m.reason || m.steps.length + " physical legs";
       if (m.status !== "pass") button.className = "failed";
       button.onclick = () => {
-        if (m.steps.length) show(first);
+        const failed = m.steps.findIndex((s) => s.metrics.status !== "pass");
+        if (failed >= 0) {
+          show(first + failed);
+          const times = Object.values(run.events);
+          if (times.length) seek(elapsed(run, Math.min(...times)));
+        } else if (m.steps.length) show(first);
         else notice(m.reason || "Blocked");
       };
       $("plies").append(button);
@@ -325,23 +330,33 @@ function show(k, single = null, auto = false) {
   $("end").textContent = fmt(run.frames.at(-1).t, 3) + " s";
   const m = run.metrics,
     c = run.config;
+  const laneColumns =
+    Math.floor((375 * c.div) / 50) - Math.ceil((225 * c.div) / 50) + 1;
+  const extras = c.ring === "castle" ? 2 * c.div * laneColumns : 0;
   $("coverage").textContent =
     "500 mm · 400 mm playing area · " +
-    ((7 + (c.ring ? 2 : 0)) * c.div + 1) *
-      ((c.ring === true ? 9 : 7) * c.div + 1) +
+    (extras +
+      ((7 + (c.ring ? 2 : 0)) * c.div + 1) *
+        ((c.ring === true ? 9 : 7) * c.div + 1)) +
     " array sites" +
-    (c.ring === "sides"
-      ? " · side strips"
-      : c.ring
-        ? " including perimeter"
-        : " · unpowered border");
+    (extras
+      ? " · kingside lanes"
+      : c.ring === "sides"
+        ? " · side strips"
+        : c.ring
+          ? " including perimeter"
+          : " · unpowered border");
   if (!run.frames[0].battery && signal >= 19) $("signal").value = signal = 0;
   $("badge").textContent =
     m.status === "pass"
-      ? "Sim pass"
+      ? sequence
+        ? "Leg pass"
+        : "Sim pass"
       : m.status === "invalid"
         ? "Stopped"
-        : "Sim fail";
+        : sequence
+          ? "Leg fail"
+          : "Sim fail";
   $("badge").className = m.status === "pass" ? "" : "bad";
   $("events").replaceChildren();
   for (const [text, t] of Object.entries(run.events)) {
@@ -382,11 +397,11 @@ function show(k, single = null, auto = false) {
     d.append(k, s);
     $("params").append(d);
   }
-  $("heat").disabled =
-    c.gap !== 2.7 || c.compact_winding || $("camera").disabled;
+  const customField = c.compact_winding || (c.turn_pitch ?? 0.475) !== 0.475;
+  $("heat").disabled = c.gap !== 2.7 || customField || $("camera").disabled;
   $("heat").checked = false;
-  $("lines").disabled = !!c.compact_winding || $("camera").disabled;
-  if (c.compact_winding) $("lines").checked = false;
+  $("lines").disabled = !!customField || $("camera").disabled;
+  if (customField) $("lines").checked = false;
   for (const opt of $("layer").options)
     opt.disabled = !!c.compact_winding && +opt.value >= 4;
   if ($("layer").selectedOptions[0].disabled) $("layer").value = -1;
