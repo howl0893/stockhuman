@@ -8,6 +8,17 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "results/review_manifest.json"
 STUDIES = {
+    "simulation.power.readout": dict(
+        seeds=[12, 13],
+        tables=["sense_readout"],
+        inputs=[
+            f"viewer/runs/{key}.json"
+            for key in ("line0", "line2", "line6", "policy3", "stall1", "power0")
+        ],
+    ),
+    "simulation.motion.diagnose": dict(
+        seeds=[811, 977, 1001, 1003], tables=["sense_diagnosis", "sense_refine"]
+    ),
     "simulation.induction": dict(seeds=[1181], tables=["sense_disc", "sense_cold"]),
     "simulation.motion.scan": dict(
         seeds=[101, 307, 509, 811, 977, 1001, 1002, 1003],
@@ -55,6 +66,7 @@ def manifest():
     paths = [ROOT / "requirements.txt", *sorted((ROOT / "simulation").rglob("*.py"))]
     for item in STUDIES.values():
         paths.extend(ROOT / "results" / f"{key}.csv" for key in item["tables"])
+        paths.extend(ROOT / name for name in item.get("inputs", []))
         if "catalog" in item:
             catalog = ROOT / "viewer/runs" / (item["catalog"] + ".json")
             paths.append(catalog)

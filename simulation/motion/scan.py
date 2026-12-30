@@ -88,7 +88,7 @@ class Rolling(Bench):
             self.wrong += 1
 
 
-def simulate(job, save=False):
+def fixture(job):
     pitch, phase, case, seed, rev = job
     c = config("", seed, rev)
     s = Scan(
@@ -111,6 +111,12 @@ def simulate(job, save=False):
             strength=rng.uniform(0.975, 1.025),
             residual=rng.uniform(0.03, 0.09),
         )
+    return c, s
+
+
+def simulate(job, save=False):
+    pitch, phase, case, seed, rev = job
+    c, s = fixture(job)
     holder = []
 
     def factory(*args):

@@ -2,6 +2,35 @@
   "source": "simulation",
   "python": "3.14",
   "studies": {
+    "simulation.power.readout": {
+      "seeds": [
+        12,
+        13
+      ],
+      "tables": [
+        "sense_readout"
+      ],
+      "inputs": [
+        "viewer/runs/line0.json",
+        "viewer/runs/line2.json",
+        "viewer/runs/line6.json",
+        "viewer/runs/policy3.json",
+        "viewer/runs/stall1.json",
+        "viewer/runs/power0.json"
+      ]
+    },
+    "simulation.motion.diagnose": {
+      "seeds": [
+        811,
+        977,
+        1001,
+        1003
+      ],
+      "tables": [
+        "sense_diagnosis",
+        "sense_refine"
+      ]
+    },
     "simulation.induction": {
       "seeds": [
         1181
@@ -135,7 +164,7 @@
     "simulation/construction.py": "935f2db8b8643d83e13a66132865c8bc1d0c7f6ca391b1c0bed11dab0f8c4b28",
     "simulation/contact.py": "96fc46ebf7efc906776a68dc23d7bf6c57aa7a77074c4a8285df1c9a37b3f1e4",
     "simulation/economics.py": "9ce9660c33b5713fe46af0bc3a2b85e969afeb549b0c2168b5909c834b9216e6",
-    "simulation/evidence.py": "e7f8beead369ffba3cc52a65a176820f6dbeef41d84a55c8880b5470aef4ffcd",
+    "simulation/evidence.py": "dbd56e3dcf7c317c03e5167ebc63185f462badefa3e7dd98247d67263e29a641",
     "simulation/game.py": "a5a0be188106cdc1e23b4d8bc284173df54a0c3e3d89bbf2457ba741b3faa07c",
     "simulation/gap.py": "fffc87bed3531f3661f977d69c0dddebd421224392e76ff2a6741b3c4288a3f3",
     "simulation/geometry.py": "b4c0f997e7d6e46b91e671547b849d45bbf8df93de0fe7ba4ad663c58bc73deb",
@@ -153,6 +182,7 @@
     "simulation/motion/bundle.py": "752fca50d5a1b49ff36dd0d2deb0d3356ec05ce350a84a88330a777fccc1d7f2",
     "simulation/motion/control.py": "50531eeb8f3ae42fabb9e35c9a61e7df7021bc0fc963e46d2a11be54f0007c3d",
     "simulation/motion/custom.py": "94ce5e02babab3029ce45fa72a0b46daa90d38f0013c0ebc52a35eac8261ee5f",
+    "simulation/motion/diagnose.py": "ffa6df8df3f3c28d6183067469920eed7d88405f0779fc15e39d21d5c1cfc755",
     "simulation/motion/engine.py": "704b2a7c3d620495f9083bfc91bd0f5de6b5ce15d3a0918a7a5c563ff11a848f",
     "simulation/motion/experiments.py": "9325803b549a246b946167a78c500659e2ffbd4ce2dcb911f1ba2c3eedbb985b",
     "simulation/motion/feedback_study.py": "4142ed09db452d1e5fc1290e8f2040db582d8d74af1f7ee59baa5ceb9218feda",
@@ -166,7 +196,7 @@
     "simulation/motion/perimeter.py": "91f795c9ff2f22d5706a9de37d080d1c8d2ebd9102dfe74ffd5169d92de65d09",
     "simulation/motion/review.py": "2170668139463f1642c2f17b218b610a39ce5f0d3094c1b1e716e7e6d6f2a9c1",
     "simulation/motion/robustness.py": "b40d81013a78a21652f41511c6538a9c6be00ff6beb34d9b920f86dc6408bf76",
-    "simulation/motion/scan.py": "fb361663c961564d4c2e1e2b35c6cc47dea61f4e4813b9b26497362c9903fa39",
+    "simulation/motion/scan.py": "4c6098781b7ae9f33bf80e88b05fa417dfafc9c8354e617ec2139dac04aca976",
     "simulation/motion/sequence.py": "02fac3f3859ce19df07cc37496ab61e0d07fc4fdf6b7f8edfe079ca8d1d09d35",
     "simulation/motion/storage.py": "9aeb50aeb79c6bda92d4a819fa02d16c47633a7a673280ef6f36d323dd83faa0",
     "simulation/motion/storage_study.py": "2cb9f3293a8401df7faa2bdf86f8b14f15c364ad6b7ee9254259f1042649c1f2",
@@ -182,6 +212,7 @@
     "simulation/power/lanes.py": "4577bd80b24752329dc8007f91d5b2c8bd5980b8a210c30b54bf87e1efd81cea",
     "simulation/power/motion.py": "46627dd378642b16116d3710dadedfc69f7ef80b5d93557d1e5c2072f077304b",
     "simulation/power/packaging.py": "afef1d347e7a3d3e6242276e679f8fd27d990645236f7ed2ed09c3c5bc122024",
+    "simulation/power/readout.py": "4f7fc65255c9bf8ea8efe9de09a33a22c959c971678f8677ee181468aa1e7a1f",
     "simulation/power/return_home.py": "e2ceaea84cfde429c2ded38994c731a98ed7d17faa9d2c6c4f599a89ec8dd5f5",
     "simulation/power/system.py": "101be3ac1e26d0eba301b7175938a742236f19b3e72a3a1828b7883aa6ffc8a0",
     "simulation/power/transient.py": "d3ca3e9591625a6f3b257be6dbac480ca35fa63d84865947cf4f7f2232636097",
@@ -196,6 +227,15 @@
     "simulation/summary.py": "4d0563a1cd1c71316bd8db8d3026815ef12319fd1f4f23ed85ad55d52ce65e16",
     "simulation/support.py": "7f29d973f225ccd9b921e7cfe5dfd8545345b0c7aa69933f2985a28483a9d652",
     "simulation/winding_review.py": "961eaa74fabf4ffa1ffca27870710b5391c1e45c937e447a8cf242c8e2a6a5de",
+    "results/sense_readout.csv": "db9d96d89b223f56a3fcc466125383755a380dc86d45b417992718df68cce211",
+    "viewer/runs/line0.json": "ec84e9fbaffb46854399ef22e50322183eae79bb083eff1bd3f4ffabf7267b60",
+    "viewer/runs/line2.json": "cc3b14bfc8c3b685e44946161a9974a56bf210e69721b366c39fe57d6c7ee018",
+    "viewer/runs/line6.json": "46bb9012f5b6ce900833a7f78ca5ae3140601560407994d80e2793e0df6f35b2",
+    "viewer/runs/policy3.json": "ff376b3b3f1d1766b0e17eaf6eaa748e82ac6ba1c22e001ee38679388b411e7f",
+    "viewer/runs/stall1.json": "a32381cf74d41a8fb008f33c19a2d5077030d60108357a6e2c4a607236357b89",
+    "viewer/runs/power0.json": "06f9552c81c90459786d9ad1a5e11e743eaf76d3cb7b0c1876cd0cdbecfcdb92",
+    "results/sense_diagnosis.csv": "31ff52f1aad057723be177a0e33b96ade7fcd22f84caba9b65d3e995aee1940d",
+    "results/sense_refine.csv": "f113deaccd1c220b26fa261b3bc223996c2429dc8ceebf6dff63d8293679528e",
     "results/sense_disc.csv": "8efeb2ab623f5f230aeeb14fb290776f4ff81138408c0499dc2186fc43f1cb5a",
     "results/sense_cold.csv": "c46d725add53d28bb427fd5fb4ecab2246c067eba60beba38744530b07f081c7",
     "results/sense_scan.csv": "22fbb0565ceb50811b70a0cdcc7a1c691643d983f6b3ce40e600228ffad87e6e",

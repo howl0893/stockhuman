@@ -42,9 +42,11 @@ The immediate decision is whether our actuator, sensing and construction assumpt
 
 [Conductive disc and rolling scan review](sensing-review.md) extends the [architecture decision](decision-sensing.md). The two-tone winding screen recovers centered inventory under narrow assumptions. Displaced cold starts remain unresolved. Adaptive calibration passed 47/48 held-out motion cases at 12.5 mm, 45/48 at 16.67 mm and 33/48 at 25 mm. None meet the qualification gate. Motion Lab includes four scan timing and calibration cases.
 
-1. **M2 · Close the motion failure envelope.** Reproduce the two 16.67 mm stalls and parked reserve failure against ideal feedback. Check dense tracking loss and false positions on the 25 mm grid. Test sustained coasting and active braking, coupled magnet tolerance, moving neighbors and guarded recovery. Require MOV-1, SEL-1/2, STB-1 and SEN-3/4 together.
+[Counterfactual and duty review](control-review.md) reproduced all four stronger-grid failures. Exact delayed position cleared them in diagnostic runs. One failure changed classification with step size. A local 16.67 mm scan window projects 0.80 W mean human-play demand versus 7.27 W with all sensors continuously active in the 40 Wh scenario.
+
+1. **M2 · Close the motion failure envelope.** Locate the first divergent control decision in seed 1003. Compare timestamp-aware XY estimation and uncertainty-aware launch against the fixed solver, retaining seeds 811, 977 and 1001 as regression cases. Check false positions on the 25 mm grid. Test sustained coasting and active braking, coupled magnet tolerance, moving neighbors and guarded recovery. Require MOV-1, SEL-1/2, STB-1 and SEN-3/4 together.
 2. **M1 and M2 · Recover unknown boards.** Resolve off-axis eddy currents, adjacent winding loads, PWM and conductive backing before relying on occupancy contrast. Compare multi-site fits with absolute scans on displaced inventory, storage, lift and sliding. Require SEN-1/2 and independent rest and inventory checks before re-enable.
-3. **M3 · Establish system feasibility.** Carry both 12.5 and 16.67 mm grids into bus scheduling, compute timing, driver isolation, duty, battery and routing budgets. Check stack depth and 3.2 mm launch together. Revisit 25 mm if wrong-fix rejection and motion success improve. No physical release.
+3. **M3 · Establish system feasibility.** Test the local-window savings on 12.5 and 16.67 mm grids against wake latency, missed manual moves, window handoff, bus scheduling, compute timing, driver isolation, battery and routing budgets. Check stack depth and 3.2 mm launch together. Revisit 25 mm if wrong-fix rejection and motion success improve. No physical release.
 
 ### Earlier integration queue · still open
 

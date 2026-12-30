@@ -85,3 +85,7 @@ For one new battery-aware sequence use a fresh filename. Omit the side-strip fla
 ```sh
 python -m simulation.motion.sequence battery.json --opening 'Queen’s Gambit' --battery-wh 40 --soc 0.2 --side-strips --direct-storage --recenter
 ```
+
+## Sensor duty sensitivity
+
+The [readout and motion study](control-review.md) compares global and local sensing on three grids with the same workload generator. The earlier fixed sensor loads remain the reference for legacy runs. Window handoff, wake reliability and extra computation remain unverified.

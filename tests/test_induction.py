@@ -49,6 +49,44 @@ class Architecture(unittest.TestCase):
         self.assertIsNotNone(stale["summary"]["trip"])
         self.assertFalse(stale["frames"][-1]["enabled"])
 
+    def test_counterfactual_controls(self):
+        results = Path(__file__).resolve().parents[1] / "results"
+        with (results / "sense_holdout.csv").open() as source:
+            failures = {
+                r["seed"]: r
+                for r in csv.DictReader(source)
+                if r["case"] == "blind"
+                and float(r["pitch"]) < 20
+                and r["status"] == "fail"
+            }
+        with (results / "sense_diagnosis.csv").open() as source:
+            trials = list(csv.DictReader(source))
+        self.assertEqual(len(trials), 60)
+        self.assertEqual(set(failures), {r["seed"] for r in trials})
+        for r in trials:
+            base = failures[r["seed"]]
+            for field in ("pitch", "phase", "reverse"):
+                self.assertEqual(r[field], base[field])
+            if r["mode"] == "magnetic" and float(r["dt"]) == 0.001:
+                self.assertEqual(r["events"], base["events"])
+                self.assertAlmostEqual(
+                    float(r["error"]), float(base["error"]), places=6
+                )
+            if r["mode"] == "ideal":
+                self.assertFalse(r["trip"])
+
+    def test_schedule(self):
+        from simulation.power.readout import schedule
+
+        for pitch in (12.5, 50 / 3, 25.0):
+            local = schedule(pitch, "window")
+            full = schedule(pitch, "global")
+            self.assertEqual(local["points"], full["points"])
+            self.assertLess(local["idleW"], local["activeW"])
+            self.assertLess(local["activeW"], full["activeW"])
+            self.assertGreaterEqual((local["links"] - 1) * 100, local["local"])
+        self.assertEqual(schedule(50 / 3, "window")["local"], 100)
+
     def test_coverage(self):
         results = Path(__file__).resolve().parents[1] / "results"
         for label, count in (("scan", 288), ("holdout", 288), ("cold", 1728)):

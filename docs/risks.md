@@ -6,6 +6,8 @@ Use this register to decide which simulations are credible for a design review. 
 
 | Risk / requirements | Working assumption or failure | Evidence needed to retire |
 |---|---|---|
+| Numerical sensitivity · MOV-1 | [Seed 1003](control-review.md) passes at 0.25 ms but fails at 0.125 and 0.0625 ms | Identify first divergent decision and verify motion across refinements before counting borderline passes |
+| Background polling · SEN-2/5, IDLE-1 | [Local-window estimates](control-review.md) assume 1% background duty with up to 100 ms between observations | Measure missed-event rate, address overhead, processing time and power under window transitions |
 | Rolling scans · SEN-3, MOV-1, SEL-2 | [Held-out motion](sensing-review.md) includes stalls without timeout and 82 accepted errors over 2 mm at 25 mm with adaptive fitting | Compare failures with ideal feedback. Verify ambiguity gates, current timestamps and solver deadlines before reducing density |
 | Active inventory · SEN-1, SEN-5 | [Dual-frequency sweep](../results/sense_cold.csv) sensitive to offset, temperature and phase. Conductive backing alters contrast | Verify off-axis response, driver loads and analog calibration against displacement and storage conditions |
 | Cold start · SEN-1/2 | [Sparse scans](sensing.md) miss displaced magnets. A slide can resemble lift. Identity is unknown | Reconcile ambiguous layouts, detect concurrent changes and verify manual events at wake duty |
