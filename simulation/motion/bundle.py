@@ -31,6 +31,7 @@ def build():
         "scene": "scene.js",
         "app": "app.js",
         "power": "power.js",
+        "sense": "sense.js",
     }
     imports = json.dumps({"imports": {k: module(p) for k, p in modules.items()}})
     html = html[: html.index('{"imports"')] + imports + html[html.index("</script>") :]

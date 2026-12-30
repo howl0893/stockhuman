@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Stockhuman · Motion lab</title><link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","scene":"./scene.js","flat":"./flat.js","power":"./power.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","scene":"./scene.js","flat":"./flat.js","power":"./power.js","sense":"./sense.js"}}</script>
 </head>
 <body>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/><path d="M9 6.5l14 7M9 13.5l14-7"/></svg>Stockhuman</div>
@@ -21,7 +21,7 @@
 <div id="legend"></div>
 </section>
 <aside>
-<div class="panelTitle"><h2 id="panelLabel">Inspector</h2><span id="badge"></span></div>
+<div class="panelTitle"><h2 id="panelLabel">Inspector</h2><button id="sOpen">Sensing</button><span id="badge"></span></div>
 <div class="scroll">
 <div id="events"></div>
 <button id="critical" hidden></button>
@@ -59,6 +59,42 @@
 <div id="time"></div><input id="timeline" aria-label="Timeline" type="range" min="0" value="0"><span id="end"></span></div>
 <div id="plot"><div><label class="caption" for="signal">Telemetry</label><select id="signal"></select><div id="reading"></div><small id="reference"></small></div><canvas id="chart"></canvas></div>
 </footer>
+<dialog id="senseLab" aria-labelledby="senseTitle">
+<div class="panelTitle"><h2 id="senseTitle">Sensing</h2><span id="sKind"></span><button id="sClose" aria-label="Close sensing">✕</button></div>
+<div class="sControls">
+<label>Experiment<select id="sStudy"></select></label>
+<label>Observer<select id="sDesign"></select></label>
+<label>Compare<select id="sPair"></select></label>
+</div>
+<div id="sGrid">
+<div id="sPlot">
+<div class="row"><select aria-label="Signal layer" id="sLayer"></select><select id="sRange" aria-label="Color range"></select></div>
+<canvas width="1100" height="850" id="sMap" aria-label="Discrete probe map in millimeters"></canvas>
+<div id="sLegend"></div>
+<div id="sKeys">
+<label><input id="sTrue" checked type="checkbox">Actual</label>
+<label><input id="sEst" checked type="checkbox">Estimate</label>
+<label><input id="sPred" checked type="checkbox">Prediction</label>
+<select id="sGain" aria-label="Error magnification"><option value="1">Error ×1</option><option value="5">Error ×5</option><option value="10">Error ×10</option></select>
+</div>
+</div>
+<div id="sPanel">
+<div id="sStatus"></div>
+<div id="sStats"></div>
+<div id="sPeer"></div>
+<div id="sActions"></div>
+<h3>Probe inspection</h3>
+<select id="sPoint" aria-label="Probe"></select>
+<div id="sProbe"></div>
+<details><summary>Positions &amp; velocity</summary><div id="sMotion"></div></details>
+<details><summary>Model &amp; timing</summary><div id="sSetup"></div></details>
+</div>
+</div>
+<div id="sFooter">
+<div id="sCaption"></div>
+<canvas width="1800" height="88" id="sChart" aria-label="Present position error over time"></canvas>
+<div class="row"><button id="sHome" title="Restart">↺</button><button id="sBack" title="Previous frame">‹</button><button id="sPlay" aria-label="Play or pause sensing">▶</button><button id="sStep" title="Next frame">›</button><input type="range" aria-label="Sensing time" min="0" id="sTime"><output id="sNow"></output><select id="sRate" aria-label="Sensing speed"><option value=".05">0.05×</option><option value=".25" selected>0.25×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+</div></dialog>
 <dialog id="powerLab">
 <div class="panelTitle"><div><span class="caption">Stockhuman / reduced simulation</span><h2>Endurance &amp; packaging</h2></div><button id="closePower" aria-label="Close power lab">✕</button></div>
 <div class="inner">

@@ -635,6 +635,7 @@ for (let id of [
 }
 document.onkeydown = (e) => {
   if (
+    $("senseLab").open ||
     $("powerLab").open ||
     !run ||
     ["INPUT", "SELECT"].includes(e.target.tagName)
@@ -893,6 +894,8 @@ function loop(now) {
   }
   requestAnimationFrame(loop);
 }
+import { setup as setupSensing } from "sense";
+setupSensing(available, () => play(false));
 import { setup as setupPower, electric } from "power";
 setupPower(
   available,

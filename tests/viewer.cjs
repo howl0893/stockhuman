@@ -27,6 +27,38 @@ const { pathToFileURL } = require("node:url");
     const choose = async (n) => p.selectOption("#scenario", String(n - 1));
     await p.waitForSelector("#object option", { state: "attached" });
     assert.equal(await p.locator("#modes button").count(), 2);
+    await p.click("#sOpen");
+    await wait("#sStats", "Run fit RMS");
+    await p.selectOption("#sDesign", "2");
+    await p.selectOption("#sPair", "1");
+    await wait("#sPeer", "Hall 25");
+    await p.locator("#sTime").fill("110");
+    await wait("#sNow", "0.440");
+    await p.selectOption("#sLayer", "7");
+    await p.selectOption("#sRange", "0.2");
+    await p.selectOption("#sGain", "10");
+    if (process.env.SHOTS) await p.screenshot({ path: "qa/sensor.png" });
+    await p.selectOption("#sLayer", "10");
+    await wait("#sProbe", "Corrected");
+    await wait("#sNow", "0.440");
+    await p.click("#sStep");
+    await wait("#sNow", "0.444");
+    await p.selectOption("#sStudy", "6");
+    await wait("#sKind", "Closed loop");
+    await p
+      .locator("#sActions button")
+      .filter({ hasText: "Tracking lost" })
+      .click();
+    await wait("#sStatus", "Drive inhibited");
+    await p
+      .locator("#sActions button")
+      .filter({ hasText: "Data resumed" })
+      .click();
+    await wait("#sStatus", "Drive inhibited");
+    await wait("#sStatus", "data resumed");
+    await p.selectOption("#sStudy", "9");
+    await wait("#sActions", "Weak field");
+    await p.click("#sClose");
     await choose(60);
     await wait("#critical", "b2");
     await p.click("#critical");
@@ -83,6 +115,16 @@ const { pathToFileURL } = require("node:url");
           nodes.every((b) => b.scrollWidth <= b.clientWidth),
         ),
     );
+    await p.click("#sOpen");
+    await p.click("#sStep");
+    await wait("#sNow", "0.004");
+    if (process.env.SHOTS) await p.screenshot({ path: "qa/smobile.png" });
+    assert.ok(
+      await p
+        .locator("#senseLab")
+        .evaluate((n) => n.scrollWidth <= n.clientWidth),
+    );
+    await p.keyboard.press("Escape");
     assert.deepEqual(errors, []);
     console.log("Offline Motion Lab checks passed");
   } finally {

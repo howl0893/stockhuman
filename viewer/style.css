@@ -737,3 +737,225 @@ body[data-mode="Experience"] #totals {
     display: none;
   }
 }
+
+#sOpen {
+  color: var(--accent);
+  padding: 5px 9px;
+}
+#senseLab {
+  width: min(948px, 96vw);
+  max-height: 95dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+}
+#senseLab::backdrop {
+  background: #142f2fc2;
+}
+#senseLab .panelTitle {
+  gap: 14px;
+  padding-bottom: 8px;
+}
+#sClose {
+  margin-left: auto;
+}
+#sKind,
+#sSetup,
+#sLegend,
+#sCaption {
+  color: var(--mute);
+  line-height: 1.55;
+}
+.sControls,
+#sGrid,
+#sFooter {
+  padding: 10px 18px;
+}
+.sControls {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 10px;
+  color: var(--mute);
+}
+.sControls label {
+  min-width: 0;
+}
+.sControls select,
+#sPoint {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  color: var(--ink);
+}
+#sGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 315px;
+  gap: 18px;
+  background: white;
+  border-block: 1px solid var(--line);
+}
+#sPlot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#sPlot .row {
+  justify-content: space-between;
+}
+#sPanel {
+  min-width: 0;
+  max-height: clamp(375px, 55vh, 560px);
+  overflow: auto;
+  padding-right: 6px;
+}
+#sMap {
+  display: block;
+  width: 100%;
+  height: clamp(258px, calc(55vh - 122px), 438px);
+  cursor: crosshair;
+}
+#sLegend,
+#sKeys,
+#sActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+#sLegend i {
+  display: inline-block;
+  width: 92px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2855b8, #d2dbdc, #d04125);
+}
+#sKeys {
+  margin-top: 7px;
+  font-weight: 600;
+}
+#sKeys label {
+  display: flex;
+  align-items: center;
+}
+#sKeys label:nth-child(1) {
+  color: #008356;
+}
+#sKeys label:nth-child(2) {
+  color: #1c60e2;
+}
+#sKeys label:nth-child(3) {
+  color: #bb5400;
+}
+#sKeys input {
+  accent-color: currentColor;
+}
+#sPanel h3 {
+  font-size: 13px;
+  margin: 12px 0 6px;
+}
+#sPanel details {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+#sPanel summary {
+  font-size: 13px;
+  font-weight: 600;
+}
+#sStatus,
+#sPeer:not(:empty) {
+  background: #edf6f1;
+  color: #075947;
+  padding: 9px;
+  border-radius: 7px;
+  line-height: 1.5;
+}
+#sStatus.warn {
+  background: #fff1e9;
+  color: #9c390c;
+}
+#sPeer:not(:empty) {
+  background: #f3edff;
+  color: #674495;
+}
+#sActions {
+  justify-content: start;
+  margin: 6px 0;
+}
+#sActions button {
+  font-size: 12px;
+  padding: 5px;
+}
+#sPanel dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px;
+  margin: 10px 0;
+}
+#sPanel dt {
+  color: var(--mute);
+}
+#sPanel dd {
+  text-align: right;
+  font-weight: 550;
+  margin: 0;
+}
+#sChart {
+  width: 100%;
+  height: 42px;
+  cursor: pointer;
+}
+#sTime {
+  flex: 1;
+  min-width: 34px;
+}
+#sPlay {
+  background: var(--accent);
+  color: white;
+}
+#sNow {
+  white-space: nowrap;
+}
+@media (max-width: 730px) {
+  #sGrid {
+    display: block;
+  }
+  .sControls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sControls label:first-child {
+    grid-column: 1/-1;
+  }
+  #sPanel {
+    max-height: none;
+    padding: 12px 0 0;
+  }
+  #sFooter {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    padding: 7px;
+  }
+  #sFooter .row {
+    gap: 3px;
+  }
+  #senseLab button,
+  #senseLab select {
+    padding: 6px;
+    font-size: 12px;
+  }
+  #sGrid,
+  .sControls {
+    padding: 8px;
+  }
+  #sKeys {
+    gap: 3px;
+  }
+  #sCaption {
+    font-size: 11px;
+  }
+}
