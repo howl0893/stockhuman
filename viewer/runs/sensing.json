@@ -1,0 +1,57 @@
+[
+  {
+    "label": "Queen \u00b7 architecture",
+    "group": "matched",
+    "file": "sense0.json"
+  },
+  {
+    "label": "Queen \u00b7 interference",
+    "group": "matched",
+    "file": "sense1.json"
+  },
+  {
+    "label": "Queen \u00b7 calibration",
+    "group": "matched",
+    "file": "sense2.json"
+  },
+  {
+    "label": "Queen \u00b7 Hall 12.5",
+    "group": "closed",
+    "file": "sense3.json"
+  },
+  {
+    "label": "Queen \u00b7 Hybrid 25",
+    "group": "closed",
+    "file": "sense4.json"
+  },
+  {
+    "label": "Queen \u00b7 Passive",
+    "group": "closed",
+    "file": "sense5.json"
+  },
+  {
+    "label": "Queen \u00b7 Interruption",
+    "group": "closed",
+    "file": "sense6.json"
+  },
+  {
+    "label": "Stationary",
+    "group": "manual",
+    "file": "sense7.json"
+  },
+  {
+    "label": "Slide",
+    "group": "manual",
+    "file": "sense8.json"
+  },
+  {
+    "label": "Lift",
+    "group": "manual",
+    "file": "sense9.json"
+  },
+  {
+    "label": "Opening",
+    "group": "manual",
+    "file": "sense10.json"
+  }
+]

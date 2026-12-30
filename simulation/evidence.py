@@ -8,6 +8,19 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "results/review_manifest.json"
 STUDIES = {
+    "simulation.pickup": dict(
+        seeds=[471],
+        tables=[
+            "sense_passive",
+            "sense_active",
+            "sense_windows",
+            "sense_costs",
+            "sense_occupancy",
+        ],
+    ),
+    "simulation.motion.bench": dict(
+        seeds=[42, 43], tables=["sense_loop"], catalog="sensing"
+    ),
     "simulation.motion.launch": dict(seeds=[42, 43, 71], tables=["breakaway"]),
     "simulation.motion.authority": dict(tables=["authority"]),
     "simulation.motion.storage_study": dict(

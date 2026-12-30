@@ -3,6 +3,10 @@
 import numpy as np
 
 
+def predict(c, x, v):
+    return x + v * (c.latency + 0.5 * c.sample) if c.feedback == "sampled" else x
+
+
 class Approach:
     def __init__(self, start, goal, mu=0.08):
         self.goal = goal
@@ -21,7 +25,7 @@ class Approach:
         d = self.side
         speed = v @ e
         # Extrapolate the delayed observation to the current control instant.
-        x = x + v * (c.latency + 0.5 * c.sample) if c.feedback == "sampled" else x
+        x = predict(c, x, v)
         remaining = (self.goal - x) @ e
         across = (self.goal - x) @ d
         target, vel, acc = plan

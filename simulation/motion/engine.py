@@ -118,7 +118,17 @@ def drive(c, actual, request, R, emf, rail=None):
     return actual + np.clip(step, lo, hi)
 
 
-def run(c, record=True, segment=None, diagnostics=False, link=None, probe=None):
+def run(
+    c,
+    record=True,
+    segment=None,
+    diagnostics=False,
+    link=None,
+    probe=None,
+    instrument=None,
+):
+    if instrument is not None and probe is None:
+        raise ValueError("Missing sensor settings")
     if not (
         0 < c.kinetic <= c.static
         and 0 <= c.miss < 1
@@ -179,7 +189,11 @@ def run(c, record=True, segment=None, diagnostics=False, link=None, probe=None):
             raise ValueError(
                 "Magnetic feedback requires an isolated dense adaptive trial"
             )
-        state = Tracker(c, probe, field, start, goal, parked)
+        state = (
+            Tracker(c, probe, field, start, goal, parked)
+            if instrument is None
+            else instrument(c, probe, field, start, goal, parked)
+        )
     else:
         state = Sensor(c)
     next_control = 0
@@ -215,7 +229,9 @@ def run(c, record=True, segment=None, diagnostics=False, link=None, probe=None):
         t = k * dt
         ref = reference(t, c.duration, start, goal, c.strategy)
         pair, dist = permanent(pos, idx)
-        if probe is not None:
+        if instrument is not None:
+            plan_x, plan_v = state.read(t, pos, I, v)
+        elif probe is not None:
             plan_x, plan_v = state.read(t, pos, I)
         else:
             plan_x, plan_v = state.read(t, pos[0], v[0])
