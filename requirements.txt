@@ -1,0 +1,4 @@
+numpy==2.4.4
+scipy==1.17.1
+magpylib==6.3.0
+chess==1.11.2

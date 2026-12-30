@@ -1,0 +1,44 @@
+[
+  {
+    "file": "rim.json",
+    "schema": "stockhuman/sequence1",
+    "config": {
+      "name": "Full rim \u00b7 capture",
+      "ring": true,
+      "smallFirst": true,
+      "recenter": true,
+      "directStorage": true
+    },
+    "metrics": {
+      "status": "pass",
+      "completed": 4,
+      "requested": 4,
+      "legsPassed": 5,
+      "attempted": 5,
+      "energy": 13.240805470187412,
+      "maxTemp": 22.80700298852349,
+      "elapsed": 10.259
+    }
+  },
+  {
+    "file": "sides.json",
+    "schema": "stockhuman/sequence1",
+    "config": {
+      "name": "Two strips \u00b7 capture",
+      "ring": "sides",
+      "smallFirst": true,
+      "recenter": true,
+      "directStorage": true
+    },
+    "metrics": {
+      "status": "pass",
+      "completed": 4,
+      "requested": 4,
+      "legsPassed": 5,
+      "attempted": 5,
+      "energy": 13.240805470187412,
+      "maxTemp": 22.80700298852349,
+      "elapsed": 10.259
+    }
+  }
+]

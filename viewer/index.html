@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Stockhuman · Motion lab</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","scene":"./scene.js","flat":"./flat.js","power":"./power.js"}}</script>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/><path d="M9 6.5l14 7M9 13.5l14-7"/></svg>Stockhuman</div>
+<nav id="modes"><button>Experience</button><button class="on">Engineering</button><button>Validation</button></nav>
+<div class="actions"><button id="energyLab">Power lab</button><button id="import">↑ Load run</button><button id="export">↓ Save</button><input type="file" id="file" accept=".json" hidden></div>
+</header>
+<main>
+<section id="viewport">
+<div class="tools"><div class="sheet"><label class="caption" for="scenario">Simulation run</label><select id="scenario"></select></div>
+<div class="sheet camera"><label for="camera" class="caption">Camera</label><select id="camera"><option>Perspective</option><option>Overhead</option><option>Low angle</option><option>Follow</option><option>Detail</option></select><button title="Reset camera" id="home">⟲</button></div></div>
+<div id="stage"></div>
+<button id="cell" hidden title="Toggle battery details"></button>
+<section id="sequence" aria-label="Simulated chess sequence" hidden>
+<div class="history"><button id="prevLeg" aria-label="Previous physical leg">‹</button><div id="plies"></div><button id="nextLeg" aria-label="Next physical leg">›</button></div>
+<div id="leg"></div><div id="totals"></div></section>
+<div id="legend"></div><div id="clock">Loading model…</div>
+</section>
+<aside>
+<div class="panelTitle"><h2 id="panelLabel">Inspector</h2><span id="badge"></span></div>
+<div class="scroll">
+<div id="electrical" hidden></div><div id="inspect">
+<div class="row"><select id="object" aria-label="Inspect piece or actuator"></select><button id="focus">Focus</button></div>
+<div id="metrics"></div>
+</div>
+<div id="diagnosis"><h3>Requirements</h3><div id="events"></div><div id="outcome"></div></div>
+<div id="compareBlock"><h3>Compare run</h3><select id="compare" aria-label="Reference run"></select><p id="diff"></p></div>
+<div id="overlay">
+<h3>Scene layers</h3>
+<div class="toggleGrid">
+<label><input id="paths" type="checkbox" checked>Paths</label>
+<label><input id="vectors" type="checkbox">Forces</label>
+<label><input id="xray" type="checkbox">Actuators</label>
+<label><input id="parts" type="checkbox">Mechanics</label>
+<label><input id="bounds" type="checkbox">Clearance</label>
+<label><input id="heat" type="checkbox">Field Bz</label>
+<label><input id="lines" type="checkbox">Field lines</label>
+<label><input id="ghost" type="checkbox">Ghost pieces</label>
+</div>
+<div class="row"><select id="layer" aria-label="Copper layer"><option value="-1">All copper layers</option></select><select id="scale" aria-label="Neighbor displacement"><option value="1">Drift 1×</option><option value="10">10×</option><option value="50">50×</option></select></div>
+<div id="layerNote"></div>
+</div>
+<div id="form"><label><input type="checkbox" checked id="batteryVisible"> Show battery badge</label><h3>Board envelope · concept</h3><div class="row"><select aria-label="Board thickness" id="thickness"><option value="20">20 mm</option><option value="25" selected>25 mm</option><option value="30">30 mm</option><option value="35">35 mm</option></select><button id="seated">Seated view</button></div><p id="coverage"></p></div>
+<div id="look"><h3>Materials</h3><div class="row"><select id="wood" aria-label="Board material"><option>Walnut & maple</option><option>Ash & slate</option><option>Oak & cherry</option></select><select id="finish" aria-label="Piece finish"><option>Satin</option><option>Matte</option><option>Polished</option></select></div></div>
+<details id="setup"><summary>Model & assumptions</summary><div id="params"></div><p>Python simulation · upright bodies. Color, wood grain and glows are illustrative. No measured hardware data.</p></details>
+</div></aside>
+</main>
+<footer>
+<div class="transport"><button id="restart" title="Restart (Home)">↺</button><button id="back" title="Previous sample (←)">⏮</button><button id="play" aria-label="Play or pause">▶</button><button id="step" title="Next sample (→)">⏭</button><select id="speed" aria-label="Playback speed"><option value=".05">0.05×</option><option value=".1">0.1×</option><option selected value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<div id="time"></div><input id="timeline" aria-label="Timeline" type="range" min="0" value="0"><span id="end"></span></div>
+<div id="plot"><div><label class="caption" for="signal">Telemetry</label><select id="signal"></select><div id="reading"></div><small id="reference"></small></div><canvas id="chart"></canvas></div>
+</footer>
+<dialog id="powerLab">
+<div class="panelTitle"><div><span class="caption">Stockhuman / reduced simulation</span><h2>Endurance &amp; packaging</h2></div><button id="closePower" aria-label="Close power lab">✕</button></div>
+<div class="inner">
+<div class="powerGrid"><label>Workload<select id="profileA"></select></label><label>Compare<select id="profileB"></select></label><label>Signal<select id="powerSignal"><option>Charge · %</option><option>Pack · W</option><option>Net energy · Wh</option><option>Battery · °C</option><option>Processor · °C</option><option>Surface · °C</option><option>Winding zone · °C</option></select></label></div>
+<div id="keyPower"></div><canvas id="longChart"></canvas>
+<div class="row"><button id="fast">Play</button><select id="factor" aria-label="Acceleration"><option>60</option><option selected>600</option><option>3600</option><option>86400</option></select>×<input type="range" id="hours" min="0" step="any" aria-label="Elapsed seconds"><strong id="stamp"></strong></div>
+<div id="powerCards" class="powerGrid"></div><div id="budget"></div>
+<p>Python duty estimates from saved moves. Each play cycle includes 80 modeled plies and a reset proxy. Standby and sustained CPU use hour-long blocks. The 40 °C surface flag is exploratory. Steps show interval means. Discharge is positive. Hours left use the workload average.</p>
+<hr><h3>Service envelope · 500 × 500 mm</h3>
+<div class="powerGrid"><label>Battery envelope<select id="packSize"><option value="20">20 Wh</option><option value="40" selected>40 Wh</option><option value="60">60 Wh</option></select></label><label>Location<select id="placement"><option value="under">Under array</option><option value="side">Frame side</option></select></label><label>Overall thickness<select id="sizeCopy"></select></label></div>
+<div id="stack"></div><p id="space"></p>
+</div></dialog>
+<div id="message" hidden></div>
+<script type="module" src="app.js"></script></body></html>

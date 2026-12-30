@@ -1,0 +1,6 @@
+name,status,completed,requested,legsPassed,attempted,energy,maxTemp,elapsed,last,reason,worstOffset
+Sicilian · pawn first,fail,5,6,10,11,54.11751631776401,82.02174221772528,21.461000000000002,cxd4,MOV-1 endpoint,
+Sicilian · protected,fail,5,6,10,11,23.138827862786727,25.07134090593896,21.461000000000002,cxd4,"CTL-1 stalled, MOV-1 endpoint",
+Italian · pawn first,pass,7,7,15,15,27.129153598065994,22.927912758770407,27.409999999999997,O-O,,1.309606614305149
+Return · previous position,fail,9,12,40,40,52.293840977659386,28.95391025991169,58.61300000000001,Nf6,Accumulated square error,2.615677274611648
+Return · square center,pass,12,12,48,48,63.92205424788199,30.127530490390548,71.024,Ng8,,1.6253558027874244
