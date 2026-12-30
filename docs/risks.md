@@ -1,6 +1,6 @@
 # Engineering risks and assumptions
 
-**Current priorities.** The [system decision](decision-2026-12-29-system.md) ranks real force margin, winding construction and driver losses ahead of individual solver failures. Hold full-board spending.
+**Current priorities.** [M3.11](cost-architecture.md) adds winding repeatability, interrupted restart and cost validation to the release blockers. The [system decision](decision-2026-12-29-system.md) ranks real force margin, winding construction and driver losses ahead of individual solver failures. Hold full-board spending.
 
 Use this register to decide which simulations are credible for a design review. Every row is open. The project has no hardware measurements. [First paired screens](decision-2026-12-29-feasibility.md) cover route selection, a combined load failure and height sensitivity. Update evidence and retirement criteria with each decision.
 
@@ -8,6 +8,10 @@ Use this register to decide which simulations are credible for a design review. 
 
 | Risk / requirements | Working assumption or failure | Evidence needed to retire |
 |---|---|---|
+| Wound assembly · COST-2 TOL-1 | Inner return, insulation and tails may consume the gap or manual time saving | Time ten windings, check every return and compare worst stack to held-out force data and PCB quote |
+| Offset launch · MOV-1 CTL-1 | Positive center launches can hide unrecoverable stops and reduced edge reach | Demonstrate controlled stop, safe replan and return at weak locations, including rim |
+| Cost transfer · ELE-1 SEN-2 | Shared terminal and analog multiplexing can increase loss, ghost currents and false fixes | Instrument fault and timing tests on a bank, require equivalent closed-loop performance and rated hot margins |
+| Underpricing · COST-1/2 | Donated labor, unpriced jigs and optimistic yield mask real cost | Independently review landed BOM, spares, tooling amortization and timed rework before scaling |
 | Numerical sensitivity · MOV-1 | [Seed 1003](control-review.md) passes at 0.25 ms but fails at 0.125 and 0.0625 ms | Identify first divergent decision and verify motion across refinements before counting borderline passes |
 | Background polling · SEN-2/5, IDLE-1 | [Local-window estimates](control-review.md) assume 1% background duty with up to 100 ms between observations | Measure missed-event rate, address overhead, processing time and power under window transitions |
 | Rolling scans · SEN-3, MOV-1, SEL-2 | [Held-out motion](sensing-review.md) includes stalls without timeout and 82 accepted errors over 2 mm at 25 mm with adaptive fitting | Compare failures with ideal feedback. Verify ambiguity gates, current timestamps and solver deadlines before reducing density |

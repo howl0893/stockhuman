@@ -13,6 +13,8 @@ This register separates freedom to explore from permission to spend. On 2026-12-
 | O7 TOL-1 BAT-1 | Keep 500 mm footprint and 25 mm preference. Allow deeper underside mockup | Extra depth may ease wiring but adds visual bulk. No extra magnetic gap assumed. Revisit at stack review |
 | O8 COST-2 | Prioritize one personal build. Retain 1–1,000 unit sensitivities | No sales, tooling amortization or free workshop assumed. Revisit with actual volume, timeline and make/buy options |
 
+**2026-12-29 clarification · O5/O7.** The owner explicitly accepts modest departures from tournament mass and size. Use 25 vs 28 g in simulations and screen 48 vs 50 mm analytically. These are comparison choices. Revisit after force, clearance and feel tests.
+
 All defaults are reversible before fabrication. Escalate material changes to the experience, major subsystem choices, roughly 5% board savings or $50 early savings with alternatives and evidence. No additional preference survey needed to screen ideas.
 
 ## Classification by milestone

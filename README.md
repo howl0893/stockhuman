@@ -2,7 +2,7 @@
 
 Can a wooden chessboard quietly move one piece through a crowded position while every other piece stays put? This repository is for people testing the magnetic, mechanical and control assumptions behind that question.
 
-**Current decision · [Plan a single-winding test](docs/decision-2026-12-29-system.md).** Full-rim geometry completed three synthetic games. All three standard motion attempts stopped on parked-piece force margin. The [system review](docs/system-evidence.md) estimates $75–440 for material and force tests with borrowed equipment. Actual manufacturing cost and performance remain unknown. No purchases or fabrication are approved.
+**Current decision · [Test wound wire first](docs/cost-architecture.md).** Shifting the dense grid improved local launches. Three earlier full games still stop on parked-piece force margins. The [cost review](docs/cost-model.md) puts a successful owner-built board near $1,500 before shipping, tax or retries. [First tests](experiments/README.md) could cost $123 with borrowed equipment. No purchases, construction or fabrication are approved.
 
 [Open Motion Lab](Stockhuman.html) locally. Compare 63 and 64 for launch, inspect 66 for tracking loss, or choose Engineering → Sensing for time-aligned feedback. See the [viewer guide](docs/replay.md) and [milestone gates](docs/roadmap.md).
 

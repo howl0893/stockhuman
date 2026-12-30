@@ -4,13 +4,15 @@ A player should be able to play a physical, screen-free game against an engine w
 
 ## Scope and working assumptions
 
-The intended board has 8 × 8 visible squares at 50 mm pitch, a nominal 400 mm playing area, wooden pieces, a finished wood surface and no moving actuator carriage. Use the [World Chess reference footprint](docs/enclosure.md) of 500 × 500 mm with one flush playing and storage surface. Exterior size is independent of actuator coverage. Use local engine play first. Online services, a mobile bridge and automated reset are later integration options.
+The intended board has 8 × 8 visible squares at 50 mm pitch, a nominal 400 mm playing area, wooden pieces, a finished wood surface and no moving actuator carriage. Treat tournament dimensions as comparison points. Modest size and weight changes are acceptable for investigation subject to clearance, feel and parked stability checks. Use the [World Chess reference footprint](docs/enclosure.md) of 500 × 500 mm with one flush playing and storage surface. Exterior size is independent of actuator coverage. Use local engine play first. Online services, a mobile bridge and automated reset are later integration options.
 
 Air-core planar windings and axially aligned disc magnets are the baseline. Compare independent actuator grids at 25 mm and 50/3 mm pitch (225 and 484 sites between outer square centers), sparse alternatives and field shaping. No fixed layer count, coil count, driver, controller, finish, alloy or magnet size has been selected. Keep passive magnetic centering as a separate experiment because nonlinear steel changes the field model.
 
 Use [piece-specific profiles](docs/pieces.md) for mass, height, support footprint and swept clearance. Test both naturally varied weights and low ballast. Keep the final shape, weight and material choices open.
 
 The [preliminary architecture](docs/decision-2026-12-29-system.md) uses a 784-site full rim as the autonomous inventory reference and a 670-site assisted alternative. Neither configuration has passed integrated verification. [Computational gates](docs/roadmap.md) separate experiment decisions from product acceptance.
+
+[M3.11](docs/cost-architecture.md) adds an offset wound-wire array and PCB control as candidates. Geometry, driver and sensing equivalence remain unverified.
 
 ## Verification matrix
 
