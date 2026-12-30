@@ -18,7 +18,7 @@ Use [piece-specific profiles](docs/pieces.md) for mass, height, support footprin
 | SEL-1 | Each parked piece moves at most 0.5 mm at any time per move. Report residual drift and cumulative drift separately | M2 multi-body run and M5 tracking of every base |
 | SEL-2 | While parked, available static friction ≥1.5 times resultant lateral force, including unpowered endpoints | M1–M3 force margins, M4 measured friction bounds and M5 correlation |
 | STB-1 | No contact loss, tipping, collisions or uncontrolled launches | M2 contact and torque checks, M5 video and fault tests |
-| TOL-1 | Meet motion targets at nominal gap and +0.5 mm, both directions, with measured mass, finish and alignment variation | M3 tolerance study, M4 material measurements and M5 shims |
+| TOL-1 | Meet motion targets at nominal gap and +0.5 mm, both directions, with measured mass, finish and alignment variation | [Gap and load study](results/gap_motion.csv), M4 material measurements and M5 shims |
 | ELE-1 | Independently regulate all required signed currents within measured hot resistance, supply, switching and slew limits | [Winding and transient review](docs/decision-2026-12-29-review.md), M3 circuit model and M5 current traces |
 | THM-1 | Survive repetitive moves, reset workload and stuck-command faults within documented component, adhesive and touch-temperature limits | Set limits before hardware release. M3 thermal model and M5 instrumented soak |
 | CTL-1 | Detect manual moves, verify arrival, de-energize on ambiguous state or timeout, recover without losing game state | M6 replay and injected fault logs |
@@ -36,9 +36,9 @@ Treat 99/100 as a screening rule. Report sample counts and uncertainty separatel
 | SIM-2 | Compare control modes across positions, feedback quality, mass, friction, integration resolution and driver availability | [Trial matrix](results/motion_trials.csv) and [strict channel checks](results/replay_checks.csv). Extend across measured distributions before reliability claims |
 | SIM-3 | Observe at least 250 ms unpowered and end at ≤0.1 mm/s for every piece in addition to MOV-1 and SEL-1/2 | Continuous rest checked on adaptive, diagnostic and sequence runs. Legacy catalog checks final speed and elapsed off-time only |
 | VIS-1 | Offline replay at independent playback rates, raw step inspection, load/save, synchronized telemetry and event navigation | [Viewer workflow and schema](docs/replay.md) and catalog tests |
-| VIS-2 | Separate experiential playback, engineering overlays and validation comparison. Label illustrative fields and amplified displacement | Desktop WebGL review. Live telemetry and measured overlays remain future work |
+| VIS-2 | Keep Experience playback separate from Engineering. Provide validation and comparison alongside inspection. Label illustrative fields and amplified displacement | Desktop WebGL review. Live telemetry and measured overlays remain future work |
 | SEQ-1 | Carry actual positions, identities, friction memory, coil heat and cumulative loss between verified rest boundaries. Commit only verified turns | [Continuity and fault tests](tests/test_sequences.py) and [opening trials](results/openings.csv) |
-| PLAN-1 | Distinguish legal moves, geometric candidates, completed legs and confirmed turns. Keep all pieces within 2 mm of assigned squares or storage on commit | [Geometry](results/routes.csv), [return comparisons](results/alternatives.csv) and replay 44. Full-game recovery open |
+| PLAN-1 | Distinguish legal moves, geometric candidates, completed legs and confirmed turns. Keep all pieces within 2 mm of assigned squares or storage on commit | [Geometry](results/routes.csv), [return comparisons](results/alternatives.csv) and replay 44. [Matched capture routes](results/matched.csv). Full-game recovery open |
 | VIS-3 | Navigate SAN and physical steps independently. Identify source, cumulative loss, winding temperature and first fault | [Sequence replay guide](docs/replay.md), runs 39–46 |
 | REL-1 | Report leg, ply, sequence and unassisted game completion separately. Preserve failures and publish sampling assumptions | [Paired direction and latency trials](docs/adaptive.md). No complete game verification yet |
 
@@ -52,11 +52,11 @@ A player should be able to set the wooden board down and play offline without a 
 | BAT-2 | Screen 20–60 Wh. Investigate at least 30 days of wake-capable standby and a separate storage state | [Duty table](results/duty.csv) and 720 h sensitivity. Measure wake current and false wakes |
 | PWR-1 | Maintain MOV-1, SEL-1/2, STB-1 and ELE-1 throughout the declared operating range. Inhibit unsafe commands and retain last confirmed state | [Supply sweep](results/power_motion.csv) and [finite bus sensitivity](results/transient.csv). Verify protective shutdown, post-trip travel and recovery, including residual field energy |
 | PWR-2 | Cordless and external operation, USB-C with PD preferred. Charging during play conditional on available power and protection | Run 51 is illustrative. Test negotiation, disconnects, power paths, independent protection and thermal limits |
-| IDLE-1 | Wake on lift or motion, sleep after inactivity, optional spoken low-charge cue. Preserve offline play and active feedback | Evaluate inactivity timers and wake acquisition. Use 8 ms sampling and ≤8 ms nominal latency as candidates. Withhold drive until state is verified |
+| IDLE-1 | Wake on lift or motion, sleep after inactivity, optional spoken low-charge cue. Preserve offline play and active feedback | [Offline localization](results/sensing.csv) assumes a known first fix. Evaluate inactivity timers and wake acquisition. Use 8 ms sampling and ≤8 ms nominal latency as candidates. Withhold drive until state is verified |
 | FORM-1 | Explore 20 mm, prefer 25 mm, carry 30 mm and 35+ mm alternatives, visible edge 15–20 mm | [Stack and balance](results/packaging.csv). Verify structural and magnetic tolerances, mass, touch comfort and portability |
 | PACK-1 | Concealed serviceable pack replaceable from below without disturbing the playing surface. Preserve protection, separation and expansion space | [Placement and coupling](docs/enclosure.md). Require independent safety, EMI, thermal and service reviews before release |
 | THM-2 | Prefer silent passive cooling. Check surface, cell, processor, windings, board and driver temperatures in play, idle, charging and faults | [Power model](docs/cordless.md). Set material and component limits and verify against measured hot spots later |
-| VIS-4 | Distinguish battery-coupled motion, reduced workload estimates and legacy traces. Display limits and support event jumps | [Motion Lab](docs/replay.md) runs 47–54 and Power lab. No measured data |
+| VIS-4 | Distinguish battery-coupled motion, reduced workload estimates and legacy traces. Display limits and support event jumps | [Motion Lab](docs/replay.md) runs 47–63 and Power lab. No measured data |
 
 ## Next decision
 

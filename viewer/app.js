@@ -48,6 +48,8 @@ const runs = [
   ...(await available("runs/powered.json")),
   ...(await available("runs/coverage.json")),
   ...(await available("runs/review.json")),
+  ...(await available("runs/matched.json")),
+  ...(await available("runs/gap.json")),
 ];
 let sequence = null,
   legs = [],
@@ -63,16 +65,34 @@ let run,
   signal = 0,
   coil = 0,
   tick = 0,
-  token = 0,
-  chartDirty = true;
+  token = 0;
 let mode = "Engineering";
 const depth = (i) => 0.45 * Math.floor(i / 2) + 0.2 * (i % 2);
 for (let i = 0; i < 8; i++)
   option("layer", "L" + (i + 1) + " · " + depth(i).toFixed(2) + " mm", i);
 const label = (r, i) => String(i + 1).padStart(2, "0") + "   " + r.config.name;
 function add(r, i) {
-  option("scenario", label(r, i), i);
-  option("compare", label(r, i), i);
+  const groups = {
+    0: "Movement & control",
+    12: "Crowding & limits",
+    24: "Tuning & architecture",
+    38: "Openings & recovery",
+    46: "Battery & power",
+    52: "Storage & castling",
+    56: "Supply transients",
+    58: "Matched routes",
+    61: "Gap & load",
+    63: "Imported runs",
+  };
+  for (const id of ["scenario", "compare"]) {
+    const menu = $(id);
+    if (groups[i]) {
+      const group = document.createElement("optgroup");
+      group.label = groups[i];
+      menu.append(group);
+    }
+    menu.lastElementChild.append(new Option(label(r, i), i));
+  }
 }
 option("compare", "No overlay", "");
 runs.forEach(add);
@@ -125,6 +145,11 @@ signals.push(
   ["Rail", "V", (f) => f.battery?.rail ?? null],
   ["Net pack energy", "Wh", (f) => f.battery?.used ?? null],
 );
+signals.push([
+  "Sensor error · offline",
+  "mm",
+  (f, r) => r.sensorSamples?.get(Math.round(f.t * 1000)) ?? null,
+]);
 signals.forEach(([s], i) => option("signal", s, i));
 function playable(r) {
   if (!isLine(r)) return valid(r);
@@ -207,6 +232,19 @@ function valid(r) {
 async function get(i) {
   const item = runs[i];
   const result = item.run || (await available("runs/" + item.file));
+  if (item.file === "power1.json")
+    result.localization = await available("runs/localization.json");
+  if (result.localization) {
+    Object.defineProperty(result, "sensorSamples", {
+      value: new Map(
+        result.localization.samples.map((s) => [
+          Math.round(s.t * 1000),
+          s.error,
+        ]),
+      ),
+      configurable: true,
+    });
+  }
   if (!playable(result)) throw Error("Invalid Stockhuman v1 data");
   return result;
 }
@@ -227,8 +265,8 @@ function modeChange(name) {
   document.body.dataset.mode = name;
   for (let el of $("modes").children)
     el.classList.toggle("on", el.textContent === name);
-  $("panelLabel").textContent =
-    name === "Validation" ? "Run review" : "Inspector";
+  for (const el of $("modes").children)
+    el.setAttribute("aria-pressed", String(el.textContent === name));
   document.querySelector(".scroll").scrollTop = 0;
   if (name === "Experience") {
     $("speed").value = 1;
@@ -247,6 +285,8 @@ async function load(i) {
   play(false);
   const data = await get(i);
   if (id !== token) return;
+  comparison = null;
+  $("compare").value = "";
   sequence = isLine(data) ? data : null;
   $("sequence").hidden = !sequence;
   $("plies").replaceChildren();
@@ -275,6 +315,14 @@ async function load(i) {
 }
 $("prevLeg").onclick = () => show(current - 1);
 $("nextLeg").onclick = () => show(current + 1);
+function centerPly() {
+  const strip = $("plies"),
+    btn = strip.querySelector(".current");
+  if (btn)
+    strip.scrollLeft =
+      btn.offsetLeft - (strip.clientWidth - btn.clientWidth) / 2;
+}
+new ResizeObserver(centerPly).observe($("plies"));
 function show(k, single = null, auto = false) {
   current = k;
   if (sequence) {
@@ -301,9 +349,7 @@ function show(k, single = null, auto = false) {
     [...$("plies").children].forEach((b, n) =>
       b.classList.toggle("current", n === i),
     );
-    const btn = $("plies").children[i];
-    $("plies").scrollLeft =
-      btn.offsetLeft - $("plies").clientWidth / 2 + btn.clientWidth / 2;
+    centerPly();
   } else run = single;
   selected = coil = 0;
   $("object").replaceChildren();
@@ -346,6 +392,12 @@ function show(k, single = null, auto = false) {
         : c.ring
           ? " including perimeter"
           : " · unpowered border");
+  const localization = signals.length - 1;
+  $("signal").options[localization].hidden = !run.localization;
+  if (!run.localization && signal === localization)
+    $("signal").value = signal = 0;
+  for (let i = 19; i < localization; i++)
+    $("signal").options[i].hidden = !run.frames[0].battery;
   if (!run.frames[0].battery && signal >= 19) $("signal").value = signal = 0;
   $("badge").textContent =
     m.status === "pass"
@@ -365,8 +417,22 @@ function show(k, single = null, auto = false) {
     el.onclick = () => seek(elapsed(run, t));
     $("events").append(el);
   }
-  if (!$("events").children.length)
-    $("events").textContent = "No monitored limits exceeded in this run.";
+  const critical = run.ids?.indexOf(m.criticalId) ?? -1;
+  $("critical").hidden = critical < 1;
+  if (critical > 0) {
+    $("critical").textContent =
+      "Inspect " +
+      m.criticalId +
+      " · min reserve " +
+      fmt(m.parkedReserve) +
+      " mN";
+    $("critical").onclick = () => {
+      $("object").value = critical;
+      $("object").onchange();
+      seek(elapsed(run, m.reserveTime));
+    };
+  }
+  document.querySelector(".scroll").scrollTop = 0;
   $("outcome").innerHTML =
     row("Endpoint error", fmt(m.error) + " mm", true) +
     row("Peak cross-track", fmt(m.lateral) + " mm") +
@@ -389,6 +455,7 @@ function show(k, single = null, auto = false) {
       row("Reverse travel", fmt(m.backtrack) + " mm") +
       row("Continuous rest", fmt(m.continuousRest, 3) + " s");
   $("params").replaceChildren();
+  $("sensorNote").hidden = !run.localization;
   for (const [k, v] of Object.entries({ ...c, ...(run.supplyModel || {}) })) {
     const d = document.createElement("div");
     d.className = "metric";
@@ -453,7 +520,14 @@ function alignReference() {
     }
   }
   $("diff").textContent = ref
-    ? "Orange marks the reference mover at equal elapsed time. Endpoint " +
+    ? (run.context && ref.context
+        ? "First storage legs · reserve " +
+          fmt(run.metrics.parkedReserve) +
+          " vs " +
+          fmt(ref.metrics.parkedReserve) +
+          " mN. "
+        : "") +
+      "Orange marks the reference mover at equal elapsed time. Endpoint " +
       fmt(ref.metrics.error) +
       " mm · " +
       fmt(ref.metrics.energy) +
@@ -655,7 +729,8 @@ function chart(f) {
     ctx.lineWidth = 1.65;
     for (let s of r.frames) {
       let v = val(s, r);
-      if (s.t > end || v == null) break;
+      if (s.t > end) break;
+      if (v == null) continue;
       ctx.lineTo(X(s.t), Y(v));
     }
     ctx.stroke();
@@ -710,9 +785,7 @@ function render(refresh) {
   electric(f.battery);
   $("timeline").value = index;
   $("time").textContent = fmt(f.t, 3) + " s";
-  $("clock").textContent =
-    mode === "Experience" ? "" : "SIM   " + fmt(f.t, 3) + " s";
-  $("clock").hidden = mode === "Experience";
+
   $("metrics").innerHTML =
     inspect(f) +
     row(

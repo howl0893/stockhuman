@@ -17,3 +17,6 @@ jobs:
       - run: python -m simulation.motion.bundle
       - run: |
           for source in viewer/*.js; do node --input-type=module --check < "$source"; done
+      - run: python -m simulation.evidence --check
+      - run: npm install --prefix viewer --no-save --package-lock=false --ignore-scripts playwright-core@1.64.0
+      - run: NODE_PATH="$PWD/viewer/node_modules" node tests/viewer.cjs

@@ -2,7 +2,7 @@
 
 Can a wooden chessboard quietly move one piece through a crowded position while every other piece stays put? This repository is for people testing the magnetic, mechanical and control assumptions behind that question.
 
-**M1–M3 · [Winding, route and supply review](docs/decision-2026-12-29-review.md).** A 670-site layout completed one 40-ply line across two seeds and three winding spacings. [Open Motion Lab](Stockhuman.html) locally and compare 55–56 for castling and 57–58 for supply trips. See the [viewer guide](docs/replay.md).
+**M1–M3 · [Routes, construction and sensor accuracy](docs/decision-2026-12-29-feasibility.md).** The full rim completed the 40-ply line with a different storage plan. Higher load, friction and offset together exposed stalls. [Open Motion Lab](Stockhuman.html) locally and compare 60 with 61, then 62 with 63. See the [viewer guide](docs/replay.md).
 
 [Power and runtime](docs/cordless.md) depend strongly on idle computation and peak current. [The enclosure study](docs/enclosure.md) finds no spare depth at 25 mm. All evidence is simulated. Full games, protected battery integration, thermal behavior and manufacturing feasibility remain open. Keep purchases and fabrication on hold through [M3 review](docs/roadmap.md).
 

@@ -6,7 +6,7 @@
 </head>
 <body>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/><path d="M9 6.5l14 7M9 13.5l14-7"/></svg>Stockhuman</div>
-<nav id="modes"><button>Experience</button><button class="on">Engineering</button><button>Validation</button></nav>
+<nav id="modes"><button>Experience</button><button class="on">Engineering</button></nav>
 <div class="actions"><button id="energyLab">Power lab</button><button id="import">↑ Load run</button><button id="export">↓ Save</button><input type="file" id="file" accept=".json" hidden></div>
 </header>
 <main>
@@ -18,19 +18,19 @@
 <section id="sequence" aria-label="Simulated chess sequence" hidden>
 <div class="history"><button id="prevLeg" aria-label="Previous physical leg">‹</button><div id="plies"></div><button id="nextLeg" aria-label="Next physical leg">›</button></div>
 <div id="leg"></div><div id="totals"></div></section>
-<div id="legend"></div><div id="clock">Loading model…</div>
+<div id="legend"></div>
 </section>
 <aside>
 <div class="panelTitle"><h2 id="panelLabel">Inspector</h2><span id="badge"></span></div>
 <div class="scroll">
-<div id="electrical" hidden></div><div id="inspect">
+<div id="events"></div>
+<button id="critical" hidden></button>
+<div id="inspect">
 <div class="row"><select id="object" aria-label="Inspect piece or actuator"></select><button id="focus">Focus</button></div>
 <div id="metrics"></div>
 </div>
-<div id="diagnosis"><h3>Requirements</h3><div id="events"></div><div id="outcome"></div></div>
-<div id="compareBlock"><h3>Compare run</h3><select id="compare" aria-label="Reference run"></select><p id="diff"></p></div>
-<div id="overlay">
-<h3>Scene layers</h3>
+<details id="overlay" open>
+<summary>Scene layers</summary>
 <div class="toggleGrid">
 <label><input id="paths" type="checkbox" checked>Paths</label>
 <label><input id="vectors" type="checkbox">Forces</label>
@@ -43,10 +43,15 @@
 </div>
 <div class="row"><select id="layer" aria-label="Copper layer"><option value="-1">All copper layers</option></select><select id="scale" aria-label="Neighbor displacement"><option value="1">Drift 1×</option><option value="10">10×</option><option value="50">50×</option></select></div>
 <div id="layerNote"></div>
-</div>
+</details>
+<details id="diagnosis"><summary>Validation &amp; comparison</summary>
+<select id="compare" aria-label="Reference run"></select><p id="diff"></p><div id="outcome"></div></details>
+<details id="supply" hidden><summary>Power &amp; temperature</summary><div id="electrical"></div></details>
+<details><summary>Board &amp; appearance</summary>
 <div id="form"><label><input type="checkbox" checked id="batteryVisible"> Show battery badge</label><h3>Board envelope · concept</h3><div class="row"><select aria-label="Board thickness" id="thickness"><option value="20">20 mm</option><option value="25" selected>25 mm</option><option value="30">30 mm</option><option value="35">35 mm</option></select><button id="seated">Seated view</button></div><p id="coverage"></p></div>
 <div id="look"><h3>Materials</h3><div class="row"><select id="wood" aria-label="Board material"><option>Walnut & maple</option><option>Ash & slate</option><option>Oak & cherry</option></select><select id="finish" aria-label="Piece finish"><option>Satin</option><option>Matte</option><option>Polished</option></select></div></div>
-<details id="setup"><summary>Model & assumptions</summary><div id="params"></div><p>Python simulation · upright bodies. Color, wood grain and glows are illustrative. No measured hardware data.</p></details>
+</details>
+<details id="setup"><summary>Model & assumptions</summary><p id="sensorNote" hidden>Offline XY fit · 12.5 mm pitch, 8 ms samples and 5% residual coil field. The controller used the original observations.</p><div id="params"></div><p>Python simulation · upright bodies. Color, wood grain and glows are illustrative. No measured hardware data.</p></details>
 </div></aside>
 </main>
 <footer>

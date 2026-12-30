@@ -132,7 +132,6 @@ main {
   pointer-events: none;
 }
 .sheet,
-#clock,
 #legend {
   background: #fffffff2;
   backdrop-filter: blur(10px);
@@ -181,19 +180,13 @@ summary {
   padding: 0 2px;
   font-size: 20px;
 }
-#legend,
-#clock {
+#legend {
   position: absolute;
   bottom: 16px;
   left: 18px;
   font-size: 11px;
   padding: 8px 11px;
   pointer-events: none;
-}
-#clock {
-  left: auto;
-  right: 18px;
-  font-family: monospace;
 }
 #legend:empty {
   display: none;
@@ -392,12 +385,6 @@ body[data-mode="Experience"] #legend {
 body[data-mode="Experience"] {
   grid-template-rows: 62px minmax(0, 1fr) 56px;
 }
-body:not([data-mode="Validation"]) #diagnosis,
-body:not([data-mode="Validation"]) #compareBlock,
-body[data-mode="Validation"] #inspect,
-body[data-mode="Validation"] #look {
-  display: none;
-}
 @media (max-width: 940px) {
   :root {
     --rail: 280px;
@@ -469,8 +456,7 @@ body[data-mode="Validation"] #look {
     padding: 6px;
     gap: 5px;
   }
-  #end,
-  #clock {
+  #end {
     display: none;
   }
   .sheet select {
@@ -518,6 +504,7 @@ body[data-mode="Validation"] #look {
   flex: 1;
 }
 .history button {
+  flex-shrink: 0;
   white-space: nowrap;
   font-size: 12px;
   padding: 5px 9px;
@@ -546,7 +533,7 @@ body[data-mode="Validation"] #look {
 #viewport:has(#sequence:not([hidden])) #stage {
   height: calc(100% - 94px);
 }
-#viewport:has(#sequence:not([hidden])) :is(#clock, #legend) {
+#viewport:has(#sequence:not([hidden])) #legend {
   bottom: 110px;
 }
 #cell {
@@ -675,5 +662,78 @@ body[data-mode="Validation"] #look {
   }
   header {
     overflow-x: auto;
+  }
+}
+
+#critical {
+  width: 100%;
+  text-align: left;
+  margin: 0 0 10px;
+  color: var(--accent);
+  background: #eff6f3;
+}
+#events:not(:empty) {
+  margin-bottom: 12px;
+}
+#events button:first-child {
+  margin-top: 0;
+}
+details > summary {
+  margin: 0;
+  padding: 14px 0;
+  letter-spacing: 1.05px;
+}
+details[open] {
+  padding-bottom: 12px;
+}
+details[open] > summary {
+  color: var(--accent);
+}
+#diagnosis #outcome {
+  margin-bottom: 0;
+}
+#look h3,
+#form h3 {
+  border: none;
+  padding: 0;
+}
+#coverage {
+  margin-bottom: 0;
+}
+#electrical {
+  margin: 0;
+  padding: 8px 10px;
+}
+body[data-mode="Experience"] #leg,
+body[data-mode="Experience"] #totals {
+  display: none;
+}
+@media (max-width: 560px) {
+  .actions {
+    gap: 3px;
+  }
+  .actions button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  #scenario {
+    width: 100%;
+  }
+  .camera {
+    flex-shrink: 0;
+  }
+  #cell {
+    top: 70px;
+    right: 8px;
+  }
+  #legend {
+    bottom: 8px;
+    left: 8px;
+  }
+  #sequence:not([hidden]) ~ #legend {
+    display: none;
   }
 }

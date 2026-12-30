@@ -10,7 +10,7 @@ $("cell").onclick = () => {
 export function electric(b) {
   lastBattery = b;
   $("cell").hidden = !b || !$("batteryVisible").checked;
-  $("electrical").hidden = !b;
+  $("supply").hidden = !b;
   if (!b) return;
   const low = b.soc <= 0.2;
   $("cell").classList.toggle("low", low || !!b.fault);
@@ -49,7 +49,6 @@ export function electric(b) {
     ["PCB / driver", fmt(t[1]) + " / " + fmt(t[2]) + " °C"],
   ];
   $("electrical").innerHTML =
-    "<h3>Supply · simulation</h3>" +
     (b.fault
       ? '<p class="warn">Rejected demand · no further dynamics</p>'
       : "") +
