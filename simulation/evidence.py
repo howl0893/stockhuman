@@ -8,6 +8,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "results/review_manifest.json"
 STUDIES = {
+    "simulation.game_review": dict(
+        seeds=[42], tables=["game_review"], inputs=["simulation/fixtures/stress.san"]
+    ),
+    "simulation.system_review": dict(
+        tables=["system_coupon", "system_network", "system_cost", "system_prototype"]
+    ),
     "simulation.power.readout": dict(
         seeds=[12, 13],
         tables=["sense_readout"],

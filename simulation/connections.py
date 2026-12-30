@@ -98,8 +98,12 @@ def margins(div, inset, shift, angle, checker=False, turn_pitch=0.475):
     )
 
 
-def circuit(div, resolution=96, return_depth=2.0, inset=1.2, turn_pitch=0.475):
+def circuit(
+    div, resolution=96, return_depth=2.0, inset=1.2, turn_pitch=0.475, pair_spacing=0.2
+):
     """Close at a hypothetical local return plane below the pair, for field estimates."""
+    if not 0 < pair_spacing < return_depth:
+        raise ValueError("Check copper plane order")
     top, bottom = design(div, inset=inset, resolution=resolution, turn_pitch=turn_pitch)
 
     def xyz(points, z):
@@ -108,7 +112,7 @@ def circuit(div, resolution=96, return_depth=2.0, inset=1.2, turn_pitch=0.475):
     path = np.vstack(
         [
             xyz(top, 0),
-            xyz(bottom, -0.2),
+            xyz(bottom, -pair_spacing),
             xyz([bottom[-1], top[0]], -return_depth),
             [*top[0], 0],
         ]

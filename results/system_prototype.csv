@@ -1,0 +1,13 @@
+scope,item,low,base,high
+material,magnets and carriers,5,12,25
+material,surface and glide samples,0,15,35
+one coil,coupon batch,20,55,125
+one coil,one drive and interface,15,35,70
+one coil,fixture and shims,10,25,60
+one coil,protection and wiring,15,30,75
+one coil,shipping,10,25,50
+instrument gap,force and position metrology,80,250,700
+instrument gap,supply and capture,120,350,900
+handoff patch,overlap winding lot,100,300,700
+handoff patch,additional drive and current capture,80,210,450
+handoff patch,fixture and protection,50,140,350
