@@ -2,6 +2,16 @@
   "source": "simulation",
   "python": "3.14",
   "studies": {
+    "simulation.cost_audit": {
+      "tables": [
+        "value_audit",
+        "value_targets",
+        "value_drivers"
+      ],
+      "inputs": [
+        "results/system_cost.csv"
+      ]
+    },
     "simulation.game_review": {
       "seeds": [
         42
@@ -182,8 +192,9 @@
     "simulation/connections.py": "58d0336bd7281546995a17a84380c0378946ffcb6874ce065a7362847451a3d8",
     "simulation/construction.py": "935f2db8b8643d83e13a66132865c8bc1d0c7f6ca391b1c0bed11dab0f8c4b28",
     "simulation/contact.py": "96fc46ebf7efc906776a68dc23d7bf6c57aa7a77074c4a8285df1c9a37b3f1e4",
+    "simulation/cost_audit.py": "53272f22d9ce1566e9467ba6f72d5dc87dbbd556455f12713466e248f3dd10e0",
     "simulation/economics.py": "9ce9660c33b5713fe46af0bc3a2b85e969afeb549b0c2168b5909c834b9216e6",
-    "simulation/evidence.py": "462568c127b7fc4feff2f28a3d4e5e34b1e3ed744245d32ef462c8dde0977f57",
+    "simulation/evidence.py": "ef2e38c2f8f368e97bd8962ec2aadb4e7f4a2ab9d0e99c41e4c46206ae686dcf",
     "simulation/game.py": "a5a0be188106cdc1e23b4d8bc284173df54a0c3e3d89bbf2457ba741b3faa07c",
     "simulation/game_review.py": "d99c43960c7aff88a565032d6ec08065332ca0f9d85c6dfa575a542a5436d0cf",
     "simulation/gap.py": "fffc87bed3531f3661f977d69c0dddebd421224392e76ff2a6741b3c4288a3f3",
@@ -248,11 +259,14 @@
     "simulation/support.py": "7f29d973f225ccd9b921e7cfe5dfd8545345b0c7aa69933f2985a28483a9d652",
     "simulation/system_review.py": "596eb6ad0eab274b8ad457c853c8641e6cd19fa27d3ec55f55f8cfa23a9be539",
     "simulation/winding_review.py": "961eaa74fabf4ffa1ffca27870710b5391c1e45c937e447a8cf242c8e2a6a5de",
+    "results/value_audit.csv": "7028ebdd0f34bc2141aefd2ca8eba552e755fc19eda0aacbfa22534f99f6f8ab",
+    "results/value_targets.csv": "7543856989e8843d7f166971d55cb707c9d9b37503c64681b5afca341638f37c",
+    "results/value_drivers.csv": "66f7460a1fbfec29363d9599401111d01da680f5dbb962337a3bc49cd4300e71",
+    "results/system_cost.csv": "84f4846957a0af02ec82de6e53c2b3e7c683f62dd75ca95a2ceebba42cf74bd3",
     "results/game_review.csv": "dd76d7e7c9b6a0262a25da22aab6b8170f03bab60bbd8811aa61afa84c84a610",
     "simulation/fixtures/stress.san": "800de80e8a4a50311b9f4021743a8035a71a0a62def705f85f7c69fcd7a6438c",
     "results/system_coupon.csv": "dbc389c7f20a56890ecf37e1d00a50ba9852bd0a2e306c122ec70c40222878e7",
     "results/system_network.csv": "06470c74ac64f69304edb99b6a189cf8c37711005c8724e4aff631a153c7c66b",
-    "results/system_cost.csv": "84f4846957a0af02ec82de6e53c2b3e7c683f62dd75ca95a2ceebba42cf74bd3",
     "results/system_prototype.csv": "dbe421b0b483ab52a212b73571fa2cb64149cee931aa55bad40c3ff12bbf0d25",
     "results/sense_readout.csv": "db9d96d89b223f56a3fcc466125383755a380dc86d45b417992718df68cce211",
     "viewer/runs/line0.json": "ec84e9fbaffb46854399ef22e50322183eae79bb083eff1bd3f4ffabf7267b60",
