@@ -2,6 +2,8 @@
 
 Can a wooden chessboard quietly move one piece through a crowded position while every other piece stays put? This repository is for people testing the magnetic, mechanical and control assumptions behind that question.
 
+**Current investigation · [Position sensing](docs/sensing.md).** Passive windings miss stationary pieces. Compare Hall, coil and hybrid tracking in **Engineering → Sensing**. The [decision](docs/decision-sensing.md) keeps hardware options open.
+
 **M1–M3 · [Breakaway and magnetic feedback](docs/decision-2026-12-29-integration.md).** The assisted 28 g queen passed 12/12 signed-offset simulations at 2.7 mm and 0/12 at 3.2 mm. [Open Motion Lab](Stockhuman.html) locally. Compare 63 and 64, then inspect tracking loss in 66. See the [viewer guide](docs/replay.md).
 
 [Power and runtime](docs/cordless.md) depend strongly on idle computation and peak current. [The enclosure study](docs/enclosure.md) finds no spare depth at 25 mm. All evidence is simulated. Full games, protected battery integration, thermal behavior and manufacturing feasibility remain open. Keep purchases and fabrication on hold through [M3 review](docs/roadmap.md).

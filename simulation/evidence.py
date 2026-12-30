@@ -19,7 +19,7 @@ STUDIES = {
         ],
     ),
     "simulation.motion.bench": dict(
-        seeds=[42, 43], tables=["sense_loop"], catalog="sensing"
+        seeds=[42, 43], tables=["sense_loop", "sense_regimes"], catalog="sensing"
     ),
     "simulation.motion.launch": dict(seeds=[42, 43, 71], tables=["breakaway"]),
     "simulation.motion.authority": dict(tables=["authority"]),

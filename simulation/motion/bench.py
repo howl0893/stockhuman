@@ -184,6 +184,53 @@ def hand(kind):
     return b
 
 
+def regimes(base, items):
+    """Classify from the reference plant only after observer playback."""
+    labels = []
+    previous = 0
+    for t, pos, I, v, *_ in base.states:
+        speed = np.linalg.norm(v[0])
+        power = (base.array.coils(pos)[0, :2] @ I) @ v[0]
+        if speed < 1:
+            label = "near rest"
+        elif max(abs(I)) < 1e-6:
+            label = "coasting"
+        elif power < 0:
+            label = "active braking"
+        elif speed > previous:
+            label = "accelerating"
+        else:
+            label = "driven slowing"
+        previous = speed
+        labels.append(label)
+    for item in items:
+        for label in (
+            "near rest",
+            "accelerating",
+            "driven slowing",
+            "coasting",
+            "active braking",
+        ):
+            frames = [
+                f for k, f in zip(labels, item["frames"], strict=True) if k == label
+            ]
+            usable = [f for f in frames if f["enabled"]]
+
+            def rms(key):
+                return (
+                    np.sqrt(np.mean([f[key] ** 2 for f in usable])) if usable else None
+                )
+
+            yield dict(
+                observer=item["name"],
+                motion=label,
+                frames=len(frames),
+                enabled=len(usable),
+                velocityRmsMMs=rms("velocityError"),
+                predictionRmsMM=rms("error"),
+            )
+
+
 def export():
     cases = []
 
@@ -211,14 +258,13 @@ def export():
             ],
         ),
     ]:
-        add(
-            label,
-            "matched",
-            [
-                package(n, base) if n == "Hall 12.5" else package(n, replay(base, n))
-                for n in names
-            ],
-        )
+        items = [
+            package(n, base) if n == "Hall 12.5" else package(n, replay(base, n))
+            for n in names
+        ]
+        if label == "Queen · architecture":
+            write(regimes(base, items), "sense_regimes.csv")
+        add(label, "matched", items)
     for n in ("Hall 12.5", "Hybrid 25", "Passive", "Interruption"):
         b, out = (base, r) if n == "Hall 12.5" else closed(n)
         add("Queen · " + n, "closed", [package(n, b, out)])

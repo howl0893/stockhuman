@@ -6,6 +6,9 @@ Use this register to decide which simulations are credible for a design review. 
 
 | Risk / requirements | Working assumption or failure | Evidence needed to retire |
 |---|---|---|
+| Cold start · SEN-1/2 | [Sparse scans](sensing.md) miss displaced magnets. A slide can resemble lift. Identity is unknown | Reconcile ambiguous layouts, detect concurrent changes and verify manual events at wake duty |
+| False confidence · SEN-3/4 | A low residual can accompany wrong XY. Shared models and synchronized currents mask errors | Independent magnet variation, scan skew, wrong-fix and loss injection with verified rest and position before re-enable |
+| Winding reuse · SEN-5, ELE-1 | Idle ports see switching pickup. Active contrast and isolation are unknown | Bound target impedance, settling, analog dynamic range and routing. Include thermal drift and conductive backing |
 | Sensing · CTL-1, IDLE-1 | [Timing study](cordless.md) assumes a known initial fix. 16 ms sampling plus 16 ms delay passed 4/16 | Demonstrate field rejection, accurate acquisition and closed-loop operation with delayed, biased and missing readings |
 | Gap · MECH-1, TOL-1 | [Stack](enclosure.md) leaves 0.5 mm above 2.2 mm finish and wood at nominal gap | Bound copper depth, glide, recess and local flatness. Recheck across seams and measured wear |
 | Routing · ELE-1 | [Spacing screen](decision-2026-12-29-review.md) omits board-level escape and switch topology | Feasible returns and signed concurrent connectivity under hot resistance, coupling and registration variation |

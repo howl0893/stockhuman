@@ -20,7 +20,8 @@
         43
       ],
       "tables": [
-        "sense_loop"
+        "sense_loop",
+        "sense_regimes"
       ],
       "catalog": "sensing"
     },
@@ -108,7 +109,7 @@
     "simulation/construction.py": "935f2db8b8643d83e13a66132865c8bc1d0c7f6ca391b1c0bed11dab0f8c4b28",
     "simulation/contact.py": "96fc46ebf7efc906776a68dc23d7bf6c57aa7a77074c4a8285df1c9a37b3f1e4",
     "simulation/economics.py": "9ce9660c33b5713fe46af0bc3a2b85e969afeb549b0c2168b5909c834b9216e6",
-    "simulation/evidence.py": "2af5ae5e67a0e9a9a63cd09c88dce603dc90f3f70f586eac7eb83e249df2e2d0",
+    "simulation/evidence.py": "b2d6efb4d30fce1261ae358c4e0042dd1d4c82c3ff30321d63b20773f67383ac",
     "simulation/game.py": "a5a0be188106cdc1e23b4d8bc284173df54a0c3e3d89bbf2457ba741b3faa07c",
     "simulation/gap.py": "fffc87bed3531f3661f977d69c0dddebd421224392e76ff2a6741b3c4288a3f3",
     "simulation/geometry.py": "b4c0f997e7d6e46b91e671547b849d45bbf8df93de0fe7ba4ad663c58bc73deb",
@@ -121,7 +122,7 @@
     "simulation/motion/adaptive.py": "a196da28912ab2a274086fce7c1743efb56e87ad2fa11903c563c8a46bb778d7",
     "simulation/motion/alternatives.py": "4a6aa61c26467a787cc9a5c9a38bf8fe564125e5108b6307eb89b2846dd7e39f",
     "simulation/motion/authority.py": "2505da38b9cbce3c97def23b2603a16efe94627b3fd369e60737582076654e7e",
-    "simulation/motion/bench.py": "5dc349ac23fbad7d13326a697da45174751a9505cb41fdea2ff53dfaf9767d82",
+    "simulation/motion/bench.py": "73cc237e5f7a9e6efc6dc8c4ee98e8503712d2adb794a16f36eed7077f09403d",
     "simulation/motion/bundle.py": "752fca50d5a1b49ff36dd0d2deb0d3356ec05ce350a84a88330a777fccc1d7f2",
     "simulation/motion/control.py": "50531eeb8f3ae42fabb9e35c9a61e7df7021bc0fc963e46d2a11be54f0007c3d",
     "simulation/motion/custom.py": "94ce5e02babab3029ce45fa72a0b46daa90d38f0013c0ebc52a35eac8261ee5f",
@@ -173,6 +174,7 @@
     "results/sense_costs.csv": "7b58339f6f4d11ef743b721a869611cdfc4caaec9fb74e5b4a79c397751d37c1",
     "results/sense_occupancy.csv": "01cddbefeb2469857f86e4e1d4fdc3009f889407b3221e9d82d6263579f366ac",
     "results/sense_loop.csv": "aa08276cc6987e7f3ea85abefba67edde603e06fa1baa497fb7cc899ae5a7411",
+    "results/sense_regimes.csv": "692997a5a5b4fe5a041166e1615c28232b89642125a7d1a59698c50f2a733286",
     "viewer/runs/sensing.json": "c37b0078153e4b195e3f2b6e6a37452685613583654aaa4adfc26dc8489b37a3",
     "viewer/runs/sense0.json": "61c19599c648ca38d8496917983511446b9d74a7b8860fbd5b234f39132bf9a4",
     "viewer/runs/sense1.json": "5293f4190acfd72e57d17dcc0866aa35cf2d3a1f35bf47774814c0a69dbb81c8",

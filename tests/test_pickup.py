@@ -1,3 +1,4 @@
+import csv
 import json
 import unittest
 from pathlib import Path
@@ -49,6 +50,24 @@ class Sensing(unittest.TestCase):
         for f in b.frames:
             if f["stamp"] is not None:
                 self.assertGreaterEqual(f["age"], 5.99)
+
+    def test_regime_coverage(self):
+        root = Path(__file__).resolve().parents[1]
+        with (root / "results/sense_regimes.csv").open() as source:
+            rows = list(csv.DictReader(source))
+        for run in json.loads((root / "viewer/runs/sense0.json").read_text()):
+            subset = [row for row in rows if row["observer"] == run["name"]]
+            self.assertEqual(len(subset), 5)
+            self.assertEqual(
+                sum(int(row["frames"]) for row in subset), len(run["frames"])
+            )
+            self.assertEqual(
+                sum(int(row["enabled"]) for row in subset),
+                sum(f["enabled"] for f in run["frames"]),
+            )
+            for row in subset:
+                self.assertEqual(bool(row["velocityRmsMMs"]), int(row["enabled"]) > 0)
+                self.assertEqual(bool(row["predictionRmsMM"]), int(row["enabled"]) > 0)
 
     def test_paired_replay(self):
         root = Path(__file__).resolve().parents[1] / "viewer/runs"

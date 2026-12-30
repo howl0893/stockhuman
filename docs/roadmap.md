@@ -38,7 +38,15 @@ The immediate decision is whether our actuator, sensing and construction assumpt
 3. **C · Establish sensing plausibility.** Estimate position from simulated magnetic readings while current flows. Quantify error, bias, saturation, latency and dropout. Follow with closed-loop tests.
 4. **D · Maintain evidence throughout.** Keep reproducible manifests, CI, diagnostic replay, the risk register and a recurring Motion Lab usability check alongside each investigation.
 
-### Current review
+### Current review · sensing first
+
+The [architecture comparison](sensing.md) and [decision](decision-sensing.md) take priority over the earlier integration queue. Motion Lab now provides paired observations, independent feedback runs and manual traces under Engineering → Sensing.
+
+1. **M1 sensing physics.** Replace the impedance and mutual-coupling proxies with frequency-dependent target and winding models. Compare quiet windows, neighboring taps and absolute probes under PWM and conductive backing.
+2. **M2 sensing reliability.** Cross 16.67 and 25 mm grids against the dense control with scan skew, held-out calibration, mixed magnets and moving neighbors. Include sustained coasting and active braking to close the [coverage gap](../results/sense_regimes.csv). Test manual classification, cold boot, stale and false fixes, independent rest verification and safe replanning. Track SEN-1 through SEN-4.
+3. **M3 integration.** Check SEN-5 with segmented buses, duty, driver isolation, stack and escape constraints. Update runtime and cost before narrowing candidates. Keep simulation and CI evidence current.
+
+### Earlier integration queue · still open
 
 [Integrated simulations](decision-2026-12-29-integration.md) cover signed-offset launch, magnetic feedback, a latched tracking fault, bank switching, capture forecasts, seam intersections and strip stiffness. Keep assisted launch, magnetic sensing and ranked storage experimental. TOL-1, SEL-2 and complete-game reliability remain open.
 
