@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Scan \u00b7 Timed current",
+    "group": "closed",
+    "file": "scan-aligned.json"
+  },
+  {
+    "label": "Scan \u00b7 Wrong timestamp",
+    "group": "closed",
+    "file": "scan-stale.json"
+  },
+  {
+    "label": "Scan \u00b7 Fixed calibration",
+    "group": "closed",
+    "file": "scan-variation.json"
+  },
+  {
+    "label": "Scan \u00b7 Adaptive calibration",
+    "group": "closed",
+    "file": "scan-adaptive.json"
+  }
+]

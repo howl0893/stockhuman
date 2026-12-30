@@ -56,6 +56,18 @@ const { pathToFileURL } = require("node:url");
       .click();
     await wait("#sStatus", "Drive inhibited");
     await wait("#sStatus", "data resumed");
+    await p.selectOption("#sStudy", "12");
+    await wait("#sProbe", "Probe / scan end");
+    await p
+      .locator("#sActions button")
+      .filter({ hasText: "Tracking lost" })
+      .click();
+    await wait("#sStatus", "Drive inhibited");
+    await wait("#sNow", "0.548");
+    await p.selectOption("#sStudy", "14");
+    await wait("#sSetup", "Estimated gain and height");
+    await wait("#sKind", "Closed loop · pass");
+    await wait("#sNow", "0.548");
     await p.selectOption("#sStudy", "9");
     await wait("#sActions", "Weak field");
     await p.click("#sClose");

@@ -38,13 +38,13 @@ The immediate decision is whether our actuator, sensing and construction assumpt
 3. **C · Establish sensing plausibility.** Estimate position from simulated magnetic readings while current flows. Quantify error, bias, saturation, latency and dropout. Follow with closed-loop tests.
 4. **D · Maintain evidence throughout.** Keep reproducible manifests, CI, diagnostic replay, the risk register and a recurring Motion Lab usability check alongside each investigation.
 
-### Current review · sensing first
+### Current review · sensing and motion reliability
 
-The [architecture comparison](sensing.md) and [decision](decision-sensing.md) take priority over the earlier integration queue. Motion Lab now provides paired observations, independent feedback runs and manual traces under Engineering → Sensing.
+[Conductive disc and rolling scan review](sensing-review.md) extends the [architecture decision](decision-sensing.md). The two-tone winding screen recovers centered inventory under narrow assumptions. Displaced cold starts remain unresolved. Adaptive calibration passed 47/48 held-out motion cases at 12.5 mm, 45/48 at 16.67 mm and 33/48 at 25 mm. None meet the qualification gate. Motion Lab includes four scan timing and calibration cases.
 
-1. **M1 sensing physics.** Replace the impedance and mutual-coupling proxies with frequency-dependent target and winding models. Compare quiet windows, neighboring taps and absolute probes under PWM and conductive backing.
-2. **M2 sensing reliability.** Cross 16.67 and 25 mm grids against the dense control with scan skew, held-out calibration, mixed magnets and moving neighbors. Include sustained coasting and active braking to close the [coverage gap](../results/sense_regimes.csv). Test manual classification, cold boot, stale and false fixes, independent rest verification and safe replanning. Track SEN-1 through SEN-4.
-3. **M3 integration.** Check SEN-5 with segmented buses, duty, driver isolation, stack and escape constraints. Update runtime and cost before narrowing candidates. Keep simulation and CI evidence current.
+1. **M2 · Close the motion failure envelope.** Reproduce the two 16.67 mm stalls and parked reserve failure against ideal feedback. Check dense tracking loss and false positions on the 25 mm grid. Test sustained coasting and active braking, coupled magnet tolerance, moving neighbors and guarded recovery. Require MOV-1, SEL-1/2, STB-1 and SEN-3/4 together.
+2. **M1 and M2 · Recover unknown boards.** Resolve off-axis eddy currents, adjacent winding loads, PWM and conductive backing before relying on occupancy contrast. Compare multi-site fits with absolute scans on displaced inventory, storage, lift and sliding. Require SEN-1/2 and independent rest and inventory checks before re-enable.
+3. **M3 · Establish system feasibility.** Carry both 12.5 and 16.67 mm grids into bus scheduling, compute timing, driver isolation, duty, battery and routing budgets. Check stack depth and 3.2 mm launch together. Revisit 25 mm if wrong-fix rejection and motion success improve. No physical release.
 
 ### Earlier integration queue · still open
 

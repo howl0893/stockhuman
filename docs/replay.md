@@ -26,6 +26,12 @@ Use **Engineering → Sensing** to inspect where an estimate comes from. The ins
 4. The map shows the latest acquisition. The delivery row shows the acquisition timestamp of the last delivered estimate and its age. Fit error compares with truth at acquisition. Travel is displacement since then. Present error includes both and need not equal their sum. RMS and maximum fit errors cover accepted samples only. Check rejection counts and inhibition before interpreting small errors.
 5. **Feedback · Queen · Interruption** runs the observer in the loop. Jump to tracking loss and data resumption. The drive stays inhibited. **Compare** and **Manual** show hypothetical predictions on fixed motion. **Manual · Lift** illustrates field loss, while **Slide** with Hybrid 25 shows how ordinary sliding can produce a similar indication. Passive starts from an assumed square and cannot establish occupancy.
 
+### Inspect a rolling scan
+
+The last four **Scan** experiments show independent closed-loop runs on a 16.67 mm array. Switch among them at the same elapsed time. Probe inspection reports individual measurement time and scan end. Negative times show the assumed stationary pre-roll. A bank can be 4 ms older than the displayed scan timestamp.
+
+Compare **Timed current** with **Wrong timestamp** at 0.548 s. The second has tripped. Compare **Fixed calibration** with **Adaptive calibration** near the end. The former stalls despite continuing to accept readings. See the [study and limitations](sensing-review.md).
+
 ## Check the cordless design
 
 Open [Stockhuman.html](../Stockhuman.html) locally. The continuous 500 × 500 mm wood top includes a 50 mm sliding border. The 400 mm inlay and piece coordinates remain unchanged. In Engineering, enable Actuators to see actual grid extent. Use Board envelope and Seated view to compare 20, 25, 30 and 35 mm bodies with an 18 mm apparent edge. These controls change the exterior only. The 2D fallback cannot show depth.

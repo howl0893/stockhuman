@@ -276,6 +276,17 @@ export function setup(read, pause) {
         reading(coil ? p.coils[k - 8][i] : p.fields[k][i], k) +
           (coil ? " µV" : " mT"),
       ],
+      ...(r.bankAgeMs
+        ? [
+            [
+              "Probe / scan end",
+              fmt(1000 * p.t - r.bankAgeMs[i], 0) +
+                " / " +
+                fmt(1000 * p.t, 0) +
+                " ms",
+            ],
+          ]
+        : []),
       ...(coil
         ? [
             [
@@ -365,6 +376,16 @@ export function setup(read, pause) {
     }[group];
     $("Time").max = r.frames.length - 1;
     $("Setup").textContent = [
+      r.bankAgeMs
+        ? "Five banks · 4 ms span. Fit timestamp is scan end. First scan assumes stationary pre-roll. " +
+          (s.timing === "stale"
+            ? "Current from scan end applied to every bank."
+            : "Current matched to each bank.") +
+          (s.compensate ? " Estimated gain and height." : " Fixed fit.") +
+          " Injected height change " +
+          fmt(s.height) +
+          " mm."
+        : "",
       s.pitch
         ? fmt(s.pitch) +
           " mm grid · " +
@@ -379,7 +400,7 @@ export function setup(read, pause) {
           s.residual * 100 +
           "% drive residual · " +
           s.height_error +
-          " mm height bias · " +
+          " mm model bias · " +
           s.strength +
           "× magnet · " +
           s.drift +
@@ -434,7 +455,7 @@ export function setup(read, pause) {
       if (id !== ticket) return;
       items = data;
       group = item.group;
-      index = 0;
+      if (!r?.bankAgeMs || !data[0].bankAgeMs) index = 0;
       menu(
         "Design",
         items.map((v, j) => [v.name, j]),
@@ -452,7 +473,10 @@ export function setup(read, pause) {
   $("Open").onclick = async () => {
     pause();
     if (!catalog) {
-      catalog = await read("runs/sensing.json");
+      catalog = [
+        ...(await read("runs/sensing.json")),
+        ...(await read("runs/scans.json")),
+      ];
       menu(
         "Study",
         catalog.map((v, i) => [

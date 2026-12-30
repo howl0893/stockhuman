@@ -2,7 +2,7 @@
 
 Can a wooden chessboard quietly move one piece through a crowded position while every other piece stays put? This repository is for people testing the magnetic, mechanical and control assumptions behind that question.
 
-**Current investigation · [Position sensing](docs/sensing.md).** Passive windings miss stationary pieces. Compare Hall, coil and hybrid tracking in **Engineering → Sensing**. The [decision](docs/decision-sensing.md) keeps hardware options open.
+**Current investigation · [Sensing and motion reliability](docs/sensing-review.md).** Adaptive calibration passed 45/48 held-out simulations at 16.67 mm pitch. Two stalls and a parked-piece reserve failure remain. Compare the Scan experiments in **Engineering → Sensing**.
 
 **M1–M3 · [Breakaway and magnetic feedback](docs/decision-2026-12-29-integration.md).** The assisted 28 g queen passed 12/12 signed-offset simulations at 2.7 mm and 0/12 at 3.2 mm. [Open Motion Lab](Stockhuman.html) locally. Compare 63 and 64, then inspect tracking loss in 66. See the [viewer guide](docs/replay.md).
 

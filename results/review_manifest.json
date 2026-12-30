@@ -2,6 +2,32 @@
   "source": "simulation",
   "python": "3.14",
   "studies": {
+    "simulation.induction": {
+      "seeds": [
+        1181
+      ],
+      "tables": [
+        "sense_disc",
+        "sense_cold"
+      ]
+    },
+    "simulation.motion.scan": {
+      "seeds": [
+        101,
+        307,
+        509,
+        811,
+        977,
+        1001,
+        1002,
+        1003
+      ],
+      "tables": [
+        "sense_scan",
+        "sense_holdout"
+      ],
+      "catalog": "scans"
+    },
     "simulation.pickup": {
       "seeds": [
         471
@@ -109,12 +135,13 @@
     "simulation/construction.py": "935f2db8b8643d83e13a66132865c8bc1d0c7f6ca391b1c0bed11dab0f8c4b28",
     "simulation/contact.py": "96fc46ebf7efc906776a68dc23d7bf6c57aa7a77074c4a8285df1c9a37b3f1e4",
     "simulation/economics.py": "9ce9660c33b5713fe46af0bc3a2b85e969afeb549b0c2168b5909c834b9216e6",
-    "simulation/evidence.py": "b2d6efb4d30fce1261ae358c4e0042dd1d4c82c3ff30321d63b20773f67383ac",
+    "simulation/evidence.py": "e7f8beead369ffba3cc52a65a176820f6dbeef41d84a55c8880b5470aef4ffcd",
     "simulation/game.py": "a5a0be188106cdc1e23b4d8bc284173df54a0c3e3d89bbf2457ba741b3faa07c",
     "simulation/gap.py": "fffc87bed3531f3661f977d69c0dddebd421224392e76ff2a6741b3c4288a3f3",
     "simulation/geometry.py": "b4c0f997e7d6e46b91e671547b849d45bbf8df93de0fe7ba4ad663c58bc73deb",
     "simulation/handoff.py": "2888c92ee331aa2a16de0215691e5d87db29c523e37ffa6d89b840d441ce95be",
     "simulation/handoff_checks.py": "5a9a77f954b4e25f354d02d9429c8e13c1463f3321c2b051b91b354b58d95542",
+    "simulation/induction.py": "e5ed036ab68b93f8cfa251b53303caf1461ac5b07ec7c329bd7d754b9b0d64e7",
     "simulation/keepouts.py": "4a819020678d954078bab7c232c8bb4e3eadb5ec0f118091c55a6ed671fcff58",
     "simulation/launch.py": "ff5df7d7158062260e6e802afa2f469928e3ff29b5b10f4ade1a48342a54e392",
     "simulation/mass.py": "9b0c206d79256ef792d298c6774698e13a692a01bb3bb918797c3ff01365d639",
@@ -135,10 +162,11 @@
     "simulation/motion/lines.py": "59eb3df274da0a9f2c8323284f1047438c43c4249e499cc8738a57384599ea88",
     "simulation/motion/magnetic.py": "cdca8a4f9fd625e4f426923e99e4a229e86cfb2e25580859ffc93d5ab2cb7a9b",
     "simulation/motion/matched.py": "12494fea6a736c9c2e428be4241f0ead4f8df093e39cd7f67838245fd2b26654",
-    "simulation/motion/observer.py": "25c8206b671f45ca1b67e92ec696084ad8372d7a9fb5c3ecd8d25139c64bae8f",
+    "simulation/motion/observer.py": "f93201c170a67baa2d3c5cffeb10c830ac2cf1943bb6b74dc1486713a649e027",
     "simulation/motion/perimeter.py": "91f795c9ff2f22d5706a9de37d080d1c8d2ebd9102dfe74ffd5169d92de65d09",
     "simulation/motion/review.py": "2170668139463f1642c2f17b218b610a39ce5f0d3094c1b1e716e7e6d6f2a9c1",
     "simulation/motion/robustness.py": "b40d81013a78a21652f41511c6538a9c6be00ff6beb34d9b920f86dc6408bf76",
+    "simulation/motion/scan.py": "fb361663c961564d4c2e1e2b35c6cc47dea61f4e4813b9b26497362c9903fa39",
     "simulation/motion/sequence.py": "02fac3f3859ce19df07cc37496ab61e0d07fc4fdf6b7f8edfe079ca8d1d09d35",
     "simulation/motion/storage.py": "9aeb50aeb79c6bda92d4a819fa02d16c47633a7a673280ef6f36d323dd83faa0",
     "simulation/motion/storage_study.py": "2cb9f3293a8401df7faa2bdf86f8b14f15c364ad6b7ee9254259f1042649c1f2",
@@ -168,6 +196,15 @@
     "simulation/summary.py": "4d0563a1cd1c71316bd8db8d3026815ef12319fd1f4f23ed85ad55d52ce65e16",
     "simulation/support.py": "7f29d973f225ccd9b921e7cfe5dfd8545345b0c7aa69933f2985a28483a9d652",
     "simulation/winding_review.py": "961eaa74fabf4ffa1ffca27870710b5391c1e45c937e447a8cf242c8e2a6a5de",
+    "results/sense_disc.csv": "8efeb2ab623f5f230aeeb14fb290776f4ff81138408c0499dc2186fc43f1cb5a",
+    "results/sense_cold.csv": "c46d725add53d28bb427fd5fb4ecab2246c067eba60beba38744530b07f081c7",
+    "results/sense_scan.csv": "22fbb0565ceb50811b70a0cdcc7a1c691643d983f6b3ce40e600228ffad87e6e",
+    "results/sense_holdout.csv": "66767e3d5dbd931fcaacc729b63c1cc7e73ccec620501d70f7717374e43fa8d8",
+    "viewer/runs/scans.json": "2c0cb62a3c04f1e6532f3f1aa5dd9cb071f0480e53f9bce4f411f10a505f3c36",
+    "viewer/runs/scan-aligned.json": "acf962b81c5e965ab181a6f38854b7d1016ef4f5d603eb6b37100db5ca7363dc",
+    "viewer/runs/scan-stale.json": "a0f047434cb8f3aaaab90834ac822a7a93c8bd15f9128b1c6b2627929b180fd9",
+    "viewer/runs/scan-variation.json": "96c11cb1b116f66cd4e40368634dc701bd93e5b674b088396414700ae5708c6c",
+    "viewer/runs/scan-adaptive.json": "76de4772798f2c393a303cd0342bd4ca3a5464465487d90c25b3ef0fc25566eb",
     "results/sense_passive.csv": "69264a16921712f2a13f205ad82ed90054e69d1fd87e6737b7ffb1ebf7a9884d",
     "results/sense_active.csv": "1a3c317173d321aed4b6daf11befdceb2b06a00f11e57a82d224a2e3e74f461a",
     "results/sense_windows.csv": "cfedac547877e9e9eb29cafe02455cd32584c53c5146f92856be9c40ae14e13a",

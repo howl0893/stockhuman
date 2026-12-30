@@ -6,6 +6,8 @@ Use this register to decide which simulations are credible for a design review. 
 
 | Risk / requirements | Working assumption or failure | Evidence needed to retire |
 |---|---|---|
+| Rolling scans · SEN-3, MOV-1, SEL-2 | [Held-out motion](sensing-review.md) includes stalls without timeout and 82 accepted errors over 2 mm at 25 mm with adaptive fitting | Compare failures with ideal feedback. Verify ambiguity gates, current timestamps and solver deadlines before reducing density |
+| Active inventory · SEN-1, SEN-5 | [Dual-frequency sweep](../results/sense_cold.csv) sensitive to offset, temperature and phase. Conductive backing alters contrast | Verify off-axis response, driver loads and analog calibration against displacement and storage conditions |
 | Cold start · SEN-1/2 | [Sparse scans](sensing.md) miss displaced magnets. A slide can resemble lift. Identity is unknown | Reconcile ambiguous layouts, detect concurrent changes and verify manual events at wake duty |
 | False confidence · SEN-3/4 | A low residual can accompany wrong XY. Shared models and synchronized currents mask errors | Independent magnet variation, scan skew, wrong-fix and loss injection with verified rest and position before re-enable |
 | Winding reuse · SEN-5, ELE-1 | Idle ports see switching pickup. Active contrast and isolation are unknown | Bound target impedance, settling, analog dynamic range and routing. Include thermal drift and conductive backing |

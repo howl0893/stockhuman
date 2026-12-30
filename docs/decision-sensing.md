@@ -11,6 +11,10 @@ The board must know when it cannot safely move. The [sensing investigation](sens
 - Advance winding-only active sensing if a material and circuit model separates empty, displaced and lifted targets under credible drift, with timely scans and adequate force duty. Revisit resonant tags if unique identity after power loss proves essential. Keep unresolved identity explicit.
 - Withhold automatic restart. Require independent rest, occupancy and identity checks and a fresh route from actual positions. A new fit after a fault only proves that the filter accepted data.
 
+## Follow-up decision · rolling scans
+
+The [576 motion trials and active interrogation screen](sensing-review.md) justify taking 16.67 mm forward alongside the dense reference. Keep 25 mm as a failure comparison. Require timestamped current subtraction, independent validation of adaptive fit latency and explicit handling of accepted wrong positions. Retain active coils for centered inventory research only. The displacement and phase screens leave unknown-board recovery open.
+
 ## Next decision
 
-Cross both grid pitches with offset, calibration and scan timing on held-out paths. Include placements away from probe centers, neighboring drift, stalled launches and recovery from power loss. Report false acceptance, unavailable time and missed manual events alongside error and motion success. Include the readout and awake duty in cost and energy models. Reject any simplification that breaks [SEN-1 through SEN-5](../specifications.md) or hides an existing failure. No purchases or layout commitments follow from this screen.
+Diagnose stalls and selectivity on held-out paths and test under realistic readout deadlines. Include placements away from probe centers, neighboring drift, stalled launches and recovery from power loss. Report false acceptance, unavailable time and missed manual events alongside error and motion success. Include the readout and awake duty in cost and energy models. Reject any simplification that breaks [SEN-1 through SEN-5](../specifications.md) or hides an existing failure. No purchases or layout commitments follow from this screen.

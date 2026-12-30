@@ -59,6 +59,9 @@ class Observer:
         self.trip = self.recovered = None
         self.clock = np.random.default_rng(c.seed + 100000)
 
+    def locate(self, pts, y, prior):
+        return fit(pts, y, prior, self.model)
+
     def observe(self, t, y, valid, volts, free):
         s = self.s
         dt = self.c.sample if self.previous is None else t - self.previous
@@ -77,7 +80,7 @@ class Observer:
                         field(pts, [p], self.model) - y[valid]
                     ),
                 )
-            residual, point, _ = fit(pts, y[valid], prior, self.model)
+            residual, point, _ = self.locate(pts, y[valid], prior)
             if (
                 residual / np.sqrt(len(pts)) < 0.10
                 and np.linalg.norm(point - prior) < 3.95
@@ -126,6 +129,8 @@ class Observer:
 class Bench:
     """Plant-side transducers. Records compact sample packets for playback."""
 
+    estimator = Observer
+
     def __init__(self, c, s, array, start, goal, parked):
         self.c, self.s, self.array = c, s, array
         self.points = (
@@ -133,7 +138,7 @@ class Bench:
             if s.method != "Coils"
             else np.empty((0, 2))
         )
-        self.observer = Observer(c, s, array, start, self.points)
+        self.observer = self.estimator(c, s, array, start, self.points)
         self.h = c.gap + 1 + DEPTH
         if len(self.points):
             self.M = matrix(
@@ -168,6 +173,15 @@ class Bench:
         self.vertical = None
         self.record = True
 
+    def signals(self, pos, I):
+        p = self.points
+        return (
+            self.s.strength * field(p, pos[:1], self.h + self.lift),
+            field(p, pos[1:], self.h),
+            self.M @ I,
+            self.M @ ((1 - self.s.residual) * I),
+        )
+
     def sample(self, t, pos, v, I, slope):
         s = self.s
         missing = 0.4 <= t < 0.4 + s.outage or self.loss.random() < self.c.miss
@@ -176,14 +190,11 @@ class Bench:
         y = np.zeros(len(p))
         packet = dict(t=t)
         if len(p):
-            mover = s.strength * field(p, pos[:1], self.h + self.lift)
-            neighbors = field(p, pos[1:], self.h)
-            drive = self.M @ I
+            mover, neighbors, drive, artifact = self.signals(pos, I)
             total = mover + neighbors + drive
             raw = total + self.noise.normal(0, s.noise, len(p)) + s.drift * t
             clip = abs(raw) >= s.limit
             adc = np.clip(np.rint(raw / s.lsb) * s.lsb, -s.limit, s.limit)
-            artifact = self.M @ ((1 - s.residual) * I)
             y = adc - artifact - self.background
             disabled = np.zeros(len(p), bool)
             if s.disabled:
