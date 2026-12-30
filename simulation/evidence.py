@@ -1,0 +1,62 @@
+"""Fingerprint source, inputs and evidence. Run after regenerating the three studies."""
+
+from hashlib import sha256
+from pathlib import Path
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "results/review_manifest.json"
+STUDIES = {
+    "simulation.motion.matched": dict(
+        seeds=[42, 43], tables=["matched"], catalog="matched"
+    ),
+    "simulation.gap": dict(
+        seeds=[42, 43], tables=["gap_stack", "gap_motion", "gap_factors"], catalog="gap"
+    ),
+    "simulation.sensing": dict(
+        seeds=[817],
+        tables=["sensing"],
+        input="viewer/runs/power1.json",
+        trace="viewer/runs/localization.json",
+    ),
+}
+
+
+def manifest():
+    paths = [ROOT / "requirements.txt", *sorted((ROOT / "simulation").rglob("*.py"))]
+    for item in STUDIES.values():
+        paths.extend(ROOT / "results" / f"{key}.csv" for key in item["tables"])
+        if "catalog" in item:
+            catalog = ROOT / "viewer/runs" / (item["catalog"] + ".json")
+            paths.append(catalog)
+            paths.extend(
+                catalog.parent / r["file"] for r in json.loads(catalog.read_text())
+            )
+        else:
+            paths.extend(ROOT / item[k] for k in ("input", "trace"))
+    return dict(
+        source="simulation",
+        python="3.14",
+        studies=STUDIES,
+        sha256={
+            str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in paths
+        },
+    )
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--check"]:
+        saved = json.loads(MANIFEST.read_text())["sha256"]
+        current = manifest()["sha256"]
+        changed = sorted(
+            k for k in saved.keys() | current.keys() if saved.get(k) != current.get(k)
+        )
+        if changed:
+            raise SystemExit(
+                "Review evidence changes before refreshing: " + ", ".join(changed)
+            )
+    elif sys.argv[1:] == ["--write"]:
+        MANIFEST.write_text(json.dumps(manifest(), indent=2) + "\n")
+    else:
+        raise SystemExit("Specify --check or --write")

@@ -133,6 +133,8 @@ def simulate(
     recenter=False,
     direct_storage=False,
     link=None,
+    plan_hook=None,
+    record_plies=None,
 ):
     if not moves:
         raise ValueError("Empty sequence")
@@ -150,13 +152,17 @@ def simulate(
         )
         history.append(item)
         try:
-            legs, occ, stored = l.plan(board, m, direct_storage)
+            plan = lambda: l.plan(board, m, direct_storage)
+            legs, occ, stored = plan_hook(len(history), plan) if plan_hook else plan()
             item["planned"] = len(legs)
             w.initial = l.xy.copy()
             w.drift = 0.0
             w.handled = {leg.actor for leg in legs}
             for leg in legs:
-                r = w.execute(leg, record)
+                r = w.execute(
+                    leg,
+                    record and (record_plies is None or len(history) in record_plies),
+                )
                 item["steps"].append(r)
                 item["parkedDrift"] = w.drift
                 if w.drift > 0.5:

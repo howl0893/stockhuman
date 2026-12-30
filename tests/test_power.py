@@ -146,7 +146,7 @@ class WorkloadTests(unittest.TestCase):
         )
 
     def test_reference_replays(self):
-        for catalog in ("powered", "coverage", "review"):
+        for catalog in ("powered", "coverage", "review", "matched", "gap"):
             for entry in json.loads((RUNS / (catalog + ".json")).read_text()):
                 data = json.loads((RUNS / entry["file"]).read_text())
                 self.assertEqual(entry["metrics"], data["metrics"])

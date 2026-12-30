@@ -183,7 +183,7 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
     energy = work = negative = distance = 0.0
     peak = drift = peak_speed = max_cross = max_support = 0.0
     min_gap = 1e6
-    min_reserve = 1e6
+    min_reserve = np.inf
     t_off = None
     dt = c.dt
     interval = (
@@ -266,7 +266,10 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
         max_support = max(max_support, max(util))
         drift = max(drift, neighbor)
         min_gap = min(min_gap, gap)
-        min_reserve = min(min_reserve, min(reserve[1:], default=1e6))
+        if n > 1 and reserve[1:].min() < min_reserve:
+            critical = int(np.argmin(reserve[1:])) + 1
+            min_reserve = reserve[critical]
+            reserve_time = t
         if t > c.duration and np.max(abs(newI)) < 1e-6:
             if off_start is None:
                 off_start = pos.copy()
@@ -387,6 +390,8 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
             peakChannels=int(max_active),
         )
     if segment is not None:
+        if n > 1:
+            metrics.update(criticalId=segment.ids[critical], reserveTime=reserve_time)
         metrics["elapsed"] = t
         segment.finish(pos, v, I, temp, adaptive.mu)
     if link:

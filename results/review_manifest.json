@@ -1,0 +1,110 @@
+{
+  "source": "simulation",
+  "python": "3.14",
+  "studies": {
+    "simulation.motion.matched": {
+      "seeds": [
+        42,
+        43
+      ],
+      "tables": [
+        "matched"
+      ],
+      "catalog": "matched"
+    },
+    "simulation.gap": {
+      "seeds": [
+        42,
+        43
+      ],
+      "tables": [
+        "gap_stack",
+        "gap_motion",
+        "gap_factors"
+      ],
+      "catalog": "gap"
+    },
+    "simulation.sensing": {
+      "seeds": [
+        817
+      ],
+      "tables": [
+        "sensing"
+      ],
+      "input": "viewer/runs/power1.json",
+      "trace": "viewer/runs/localization.json"
+    }
+  },
+  "sha256": {
+    "requirements.txt": "4c6357ae80441d063b9a16f3209ce2df144cbe2060a32084fdf34c1e46a325d5",
+    "simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulation/audit.py": "9821dae0241ba8b3fbf91c6dc48e3d1fd1cd6acd7385dabc4cef71549fe3199a",
+    "simulation/connections.py": "ff29edc9bef4de9e08a8b0ab79af4503dbc42b90517545a1139ec2af1187b522",
+    "simulation/contact.py": "96fc46ebf7efc906776a68dc23d7bf6c57aa7a77074c4a8285df1c9a37b3f1e4",
+    "simulation/economics.py": "9ce9660c33b5713fe46af0bc3a2b85e969afeb549b0c2168b5909c834b9216e6",
+    "simulation/evidence.py": "a02dd3c462285d7c7d2d611dc1bd48c9d54fced8f762958d9310edbb19cf8330",
+    "simulation/game.py": "a5a0be188106cdc1e23b4d8bc284173df54a0c3e3d89bbf2457ba741b3faa07c",
+    "simulation/gap.py": "fffc87bed3531f3661f977d69c0dddebd421224392e76ff2a6741b3c4288a3f3",
+    "simulation/geometry.py": "b4c0f997e7d6e46b91e671547b849d45bbf8df93de0fe7ba4ad663c58bc73deb",
+    "simulation/handoff.py": "2888c92ee331aa2a16de0215691e5d87db29c523e37ffa6d89b840d441ce95be",
+    "simulation/handoff_checks.py": "5a9a77f954b4e25f354d02d9429c8e13c1463f3321c2b051b91b354b58d95542",
+    "simulation/keepouts.py": "4a819020678d954078bab7c232c8bb4e3eadb5ec0f118091c55a6ed671fcff58",
+    "simulation/launch.py": "ff5df7d7158062260e6e802afa2f469928e3ff29b5b10f4ade1a48342a54e392",
+    "simulation/mass.py": "9b0c206d79256ef792d298c6774698e13a692a01bb3bb918797c3ff01365d639",
+    "simulation/motion/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulation/motion/adaptive.py": "82272c5877fe743c22bafa85955bd7c010db2999df19f5c5a31df0e422602034",
+    "simulation/motion/alternatives.py": "4a6aa61c26467a787cc9a5c9a38bf8fe564125e5108b6307eb89b2846dd7e39f",
+    "simulation/motion/bundle.py": "e029f9c933794e21d8132c0786d878294f516a2742523c116fbdc26e94563001",
+    "simulation/motion/control.py": "50531eeb8f3ae42fabb9e35c9a61e7df7021bc0fc963e46d2a11be54f0007c3d",
+    "simulation/motion/custom.py": "94ce5e02babab3029ce45fa72a0b46daa90d38f0013c0ebc52a35eac8261ee5f",
+    "simulation/motion/engine.py": "555baaaaffd29dc0f78db36d52b57692882585e7f478787f95753770cddd0ad0",
+    "simulation/motion/experiments.py": "9325803b549a246b946167a78c500659e2ffbd4ce2dcb911f1ba2c3eedbb985b",
+    "simulation/motion/field_check.py": "19ae5cc2e9b2c4ac92dc07bda9004eec3d56c26004aa056a00feae2155dd6c9c",
+    "simulation/motion/fields.py": "99b7199ebf7879b628e7fcdc5f8048a1ee19f8f05514691d90e101458c756045",
+    "simulation/motion/lines.py": "59eb3df274da0a9f2c8323284f1047438c43c4249e499cc8738a57384599ea88",
+    "simulation/motion/matched.py": "12494fea6a736c9c2e428be4241f0ead4f8df093e39cd7f67838245fd2b26654",
+    "simulation/motion/perimeter.py": "91f795c9ff2f22d5706a9de37d080d1c8d2ebd9102dfe74ffd5169d92de65d09",
+    "simulation/motion/review.py": "2170668139463f1642c2f17b218b610a39ce5f0d3094c1b1e716e7e6d6f2a9c1",
+    "simulation/motion/robustness.py": "b40d81013a78a21652f41511c6538a9c6be00ff6beb34d9b920f86dc6408bf76",
+    "simulation/motion/sequence.py": "07de6b71e53cdf8552091b5d1270051e64b88f3af46905b48a7fc4f378a953f2",
+    "simulation/motion/study.py": "87c21dd0bfe8e86a6b3d3b1ad2524559105597eb4098634c21417454a9082c84",
+    "simulation/motion/verify.py": "3cad667e17240511703b1394f6dbd7bac35be7027d2040ae7833f24c60a13ab9",
+    "simulation/motion/workloads.py": "43547043f86f335e5f915156d9570922a5e7ef0beecac23ab2e565f33fa871ce",
+    "simulation/pairs.py": "e6ab19923c5aee0fd9ed04893b7d01813cd04af26c083dd821f7f104b44a9d10",
+    "simulation/pieces.py": "c67c1a49ecc973900b2049680c0ad49a7d20108ff34d404ef198432fd1d2b711",
+    "simulation/power/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulation/power/coupling.py": "0be0bbda449dbed8b93e90f332c7cbb202fa8c0a702cf7c22a6c3e3ac9cbaf5e",
+    "simulation/power/duty.py": "76da37592801dcfa73aa13d5fa9eddc323be6907101dab9b4fa2f463ec192c25",
+    "simulation/power/lanes.py": "4577bd80b24752329dc8007f91d5b2c8bd5980b8a210c30b54bf87e1efd81cea",
+    "simulation/power/motion.py": "46627dd378642b16116d3710dadedfc69f7ef80b5d93557d1e5c2072f077304b",
+    "simulation/power/packaging.py": "afef1d347e7a3d3e6242276e679f8fd27d990645236f7ed2ed09c3c5bc122024",
+    "simulation/power/return_home.py": "e2ceaea84cfde429c2ded38994c731a98ed7d17faa9d2c6c4f599a89ec8dd5f5",
+    "simulation/power/system.py": "101be3ac1e26d0eba301b7175938a742236f19b3e72a3a1828b7883aa6ffc8a0",
+    "simulation/power/transient.py": "d3ca3e9591625a6f3b257be6dbac480ca35fa63d84865947cf4f7f2232636097",
+    "simulation/power/validation.py": "8e96de35af118ddf6ce3635824004ed6f6908d62db5458a4436cd29ede25c4e7",
+    "simulation/refinement.py": "3a2f7071490b2a75c3d736b62c5ab9495426e57525730921dbd907fb3dd63d3f",
+    "simulation/reserve.py": "3c7823cbc891857dab69c9718d18040a2bfc4a2525b84cfebef6d5f4be4b9538",
+    "simulation/routes.py": "1f62d256bf65fa0d7e93f1d15ec85a63da70e8bc4ca65ad46948c60fb8f78ca2",
+    "simulation/screen.py": "3fcf23d5471e62e7bc33a39b24d9d7ea7381e347e17753bdd906ae1c57cad31f",
+    "simulation/sensing.py": "05a953a8f26a9e6618d96d521aa636d381cc164a96b5b5e1db557031633e5f09",
+    "simulation/shortlist.py": "694abbbb06e15d3ff78975a4a6dc2bd6c609e9b787e8fb36fd40486f8e3b478a",
+    "simulation/stability.py": "3815c1044b5efdf9a81fbc8c15c4ea80b59e7d69f9eb56c68afe5f2e7b6fad2e",
+    "simulation/summary.py": "4d0563a1cd1c71316bd8db8d3026815ef12319fd1f4f23ed85ad55d52ce65e16",
+    "simulation/support.py": "7f29d973f225ccd9b921e7cfe5dfd8545345b0c7aa69933f2985a28483a9d652",
+    "simulation/winding_review.py": "961eaa74fabf4ffa1ffca27870710b5391c1e45c937e447a8cf242c8e2a6a5de",
+    "results/matched.csv": "f90d85df915a07cce5dbd464525cd3519a51ebcb1217a3c84ddb367ad8cb0dcb",
+    "viewer/runs/matched.json": "a4e7df0ed04cf312e090770855eedbdaf4adca51248f13268ff81429635dc1f1",
+    "viewer/runs/matched670_670.json": "89c748ed8f803a25fe0a819c3a200c600f298cdc4333b6b2bc9d48a60b8a429c",
+    "viewer/runs/matched784_784.json": "384413c6c284b5da8e445bbdca3e32ae4be794a973d4611af8f73ddc837b1568",
+    "viewer/runs/matched784_670.json": "04965a9805b813d5d6b3b3c84eddf12fead2107a6adcc6b3d64308d650a29444",
+    "results/gap_stack.csv": "a1b24f97fc2586f0b03ac01619f79953f31b2dedf1fb4a8128be665c9bbec421",
+    "results/gap_motion.csv": "1d3293a051fee5c4d8b7d7f2b756e6c10ce5e512be6ba3c4222bf642f799e80a",
+    "results/gap_factors.csv": "c3759221a23bbbbc3b589714b80a3f78933fa9159ddfcfb8c24eedd41a2872e8",
+    "viewer/runs/gap.json": "5beb0cf01b086935d9e7491a53633a708c83a600bf4d2e9cbde0d9e52057a00c",
+    "viewer/runs/gap22.json": "c1b7556b3add29911a6d52487adf91932df660a7d9dc23df8101bf20fc1c9194",
+    "viewer/runs/gap28.json": "00e00aeae0bce5f02132dc93a0b8edafe3c931065188d55d583ae01f1c82f570",
+    "results/sensing.csv": "6ee31377ad1b0edd8bcf3331bf32f5a35a44dd16f781c487bcc33c4ab9bc7347",
+    "viewer/runs/power1.json": "7c861397f8ea6a529f04def1c8e264e4e151a11c4e84c00714fcaf559ef7b14a",
+    "viewer/runs/localization.json": "b81a2f9f784d65cac5c80bee1f60559227e06542f2f456db1ca7a114b926c1e5"
+  }
+}
