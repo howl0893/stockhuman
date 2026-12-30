@@ -8,6 +8,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "results/review_manifest.json"
 STUDIES = {
+    "simulation.value_motion": dict(
+        seeds=[42], tables=["value_motion", "value_coupon"]
+    ),
+    "simulation.value_phase": dict(seeds=[42], tables=["value_phase"]),
+    "simulation.value_limits": dict(tables=["value_limits"]),
+    "simulation.value_cost": dict(
+        tables=["value_cost", "value_path"], inputs=["results/system_cost.csv"]
+    ),
     "simulation.cost_audit": dict(
         tables=["value_audit", "value_targets", "value_drivers"],
         inputs=["results/system_cost.csv"],

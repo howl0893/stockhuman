@@ -2,6 +2,37 @@
   "source": "simulation",
   "python": "3.14",
   "studies": {
+    "simulation.value_motion": {
+      "seeds": [
+        42
+      ],
+      "tables": [
+        "value_motion",
+        "value_coupon"
+      ]
+    },
+    "simulation.value_phase": {
+      "seeds": [
+        42
+      ],
+      "tables": [
+        "value_phase"
+      ]
+    },
+    "simulation.value_limits": {
+      "tables": [
+        "value_limits"
+      ]
+    },
+    "simulation.value_cost": {
+      "tables": [
+        "value_cost",
+        "value_path"
+      ],
+      "inputs": [
+        "results/system_cost.csv"
+      ]
+    },
     "simulation.cost_audit": {
       "tables": [
         "value_audit",
@@ -194,7 +225,7 @@
     "simulation/contact.py": "96fc46ebf7efc906776a68dc23d7bf6c57aa7a77074c4a8285df1c9a37b3f1e4",
     "simulation/cost_audit.py": "53272f22d9ce1566e9467ba6f72d5dc87dbbd556455f12713466e248f3dd10e0",
     "simulation/economics.py": "9ce9660c33b5713fe46af0bc3a2b85e969afeb549b0c2168b5909c834b9216e6",
-    "simulation/evidence.py": "ef2e38c2f8f368e97bd8962ec2aadb4e7f4a2ab9d0e99c41e4c46206ae686dcf",
+    "simulation/evidence.py": "66959c778344f3c153e525f0f375087aa54f19584e6971cd025698a9fe9b6937",
     "simulation/game.py": "a5a0be188106cdc1e23b4d8bc284173df54a0c3e3d89bbf2457ba741b3faa07c",
     "simulation/game_review.py": "d99c43960c7aff88a565032d6ec08065332ca0f9d85c6dfa575a542a5436d0cf",
     "simulation/gap.py": "fffc87bed3531f3661f977d69c0dddebd421224392e76ff2a6741b3c4288a3f3",
@@ -214,11 +245,11 @@
     "simulation/motion/control.py": "50531eeb8f3ae42fabb9e35c9a61e7df7021bc0fc963e46d2a11be54f0007c3d",
     "simulation/motion/custom.py": "94ce5e02babab3029ce45fa72a0b46daa90d38f0013c0ebc52a35eac8261ee5f",
     "simulation/motion/diagnose.py": "ffa6df8df3f3c28d6183067469920eed7d88405f0779fc15e39d21d5c1cfc755",
-    "simulation/motion/engine.py": "704b2a7c3d620495f9083bfc91bd0f5de6b5ce15d3a0918a7a5c563ff11a848f",
+    "simulation/motion/engine.py": "5e24176091b4e0e137fb4251fc6bd780eba1aca9a1bd8bac5f1d3e64ed29c03b",
     "simulation/motion/experiments.py": "9325803b549a246b946167a78c500659e2ffbd4ce2dcb911f1ba2c3eedbb985b",
     "simulation/motion/feedback_study.py": "4142ed09db452d1e5fc1290e8f2040db582d8d74af1f7ee59baa5ceb9218feda",
     "simulation/motion/field_check.py": "19ae5cc2e9b2c4ac92dc07bda9004eec3d56c26004aa056a00feae2155dd6c9c",
-    "simulation/motion/fields.py": "7e783b199092713f6aad8637e183d56e7fd501ea70cac58e7c4e5805581ce492",
+    "simulation/motion/fields.py": "3c25cf0d617f4cd7274ac5fba3f236b1d9f09a73ebe906440cea1625e7c245ea",
     "simulation/motion/launch.py": "8ed488ce0b3fb1c0f8b9a460f4940a41d4ee94585e99eb4413d8a3e62d98b2e1",
     "simulation/motion/lines.py": "59eb3df274da0a9f2c8323284f1047438c43c4249e499cc8738a57384599ea88",
     "simulation/motion/magnetic.py": "cdca8a4f9fd625e4f426923e99e4a229e86cfb2e25580859ffc93d5ab2cb7a9b",
@@ -258,11 +289,21 @@
     "simulation/summary.py": "4d0563a1cd1c71316bd8db8d3026815ef12319fd1f4f23ed85ad55d52ce65e16",
     "simulation/support.py": "7f29d973f225ccd9b921e7cfe5dfd8545345b0c7aa69933f2985a28483a9d652",
     "simulation/system_review.py": "596eb6ad0eab274b8ad457c853c8641e6cd19fa27d3ec55f55f8cfa23a9be539",
+    "simulation/value_cost.py": "7a56a0fa229067a52d0463f3991c281658ff9771f0d789666b2e326fe62ec8bc",
+    "simulation/value_limits.py": "403c984be64c16c00e01058c6ffa55f4874dd850c3d788956a700ea27920ad51",
+    "simulation/value_motion.py": "0eb5262142a72d04e85fc04f37ce30a7c44be8f1c6b7a87afa82c811b33a6ec6",
+    "simulation/value_phase.py": "250bedabb1f5bcc5389779fa74bbeaae0423e82de6a199e4ca8572a9974895c6",
     "simulation/winding_review.py": "961eaa74fabf4ffa1ffca27870710b5391c1e45c937e447a8cf242c8e2a6a5de",
+    "results/value_motion.csv": "e5adfa21530965975f9b1f02ce033cd91e9eb7c394fa69745e367b66c2734529",
+    "results/value_coupon.csv": "f5211f430d3fc178061a1dbf32003f1e03f9805e861869be798bc9f737c38d99",
+    "results/value_phase.csv": "d7076b579f7ee9efbeaf8b3ad8f01fc4a27908343f73187a8127a199b660352b",
+    "results/value_limits.csv": "9ac7ef3eb789cfe08ab32d906788102b988b7e0e30651247f41644aca3a2f7d6",
+    "results/value_cost.csv": "57e132dad2cb4f33f5b0c6621508cc76b6a0d7aef26957fb44671c33e62ae3fd",
+    "results/value_path.csv": "aa49946035257a35a9630ac081c48c81844e4a79066094bfc6a79861e0621248",
+    "results/system_cost.csv": "84f4846957a0af02ec82de6e53c2b3e7c683f62dd75ca95a2ceebba42cf74bd3",
     "results/value_audit.csv": "7028ebdd0f34bc2141aefd2ca8eba552e755fc19eda0aacbfa22534f99f6f8ab",
     "results/value_targets.csv": "7543856989e8843d7f166971d55cb707c9d9b37503c64681b5afca341638f37c",
     "results/value_drivers.csv": "66f7460a1fbfec29363d9599401111d01da680f5dbb962337a3bc49cd4300e71",
-    "results/system_cost.csv": "84f4846957a0af02ec82de6e53c2b3e7c683f62dd75ca95a2ceebba42cf74bd3",
     "results/game_review.csv": "dd76d7e7c9b6a0262a25da22aab6b8170f03bab60bbd8811aa61afa84c84a610",
     "simulation/fixtures/stress.san": "800de80e8a4a50311b9f4021743a8035a71a0a62def705f85f7c69fcd7a6438c",
     "results/system_coupon.csv": "dbc389c7f20a56890ecf37e1d00a50ba9852bd0a2e306c122ec70c40222878e7",

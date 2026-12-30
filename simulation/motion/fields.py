@@ -10,11 +10,21 @@ from simulation.pairs import pair
 @lru_cache(None)
 def lookup(div, gap, spacing, inset=1.2, turn_pitch=0.475):
     wire = circuit(div, inset=inset, turn_pitch=turn_pitch)
+    return response_table(wire, gap, spacing)
+
+
+def response_table(wire, gap, spacing, layer_step=0.45):
     radii = np.arange(0, 101, spacing)
     responses = []
     for layer in range(4):
         fn, R = influence(
-            0, 10, 2, gap + layer * 0.45, coils=[(0, 0)], torque=True, circuit=wire
+            0,
+            10,
+            2,
+            gap + layer * layer_step,
+            coils=[(0, 0)],
+            torque=True,
+            circuit=wire,
         )
         a = fn([(r, 0) for r in radii])[:, :, 0]
         b = fn([(-r, 0) for r in radii])[:, :, 0]

@@ -56,7 +56,7 @@ class Config:
     banks: bool = False
 
 
-def setup(c):
+def setup(c, site_shift=0.0):
     name = c.scenario
     diagonal = name in ("diagonal", "narrow", "gate", "corner")
     start = np.array([200.0, 50.0 if name in ("opening", "file", "double") else 150.0])
@@ -83,6 +83,7 @@ def setup(c):
     grid = np.arange(-extra, 7 * c.div + 1 + extra) * 50 / c.div
     sites = np.array([(i, j) for i in grid for j in grid])
     d = goal - start
+    sites += site_shift
     along = np.clip((sites - start) @ d / (d @ d), 0, 1)
     sites = sites[
         np.linalg.norm(sites - start - along[:, None] * d, axis=1) <= 2.25 * 50 / c.div
@@ -126,7 +127,14 @@ def run(
     link=None,
     probe=None,
     instrument=None,
+    *,
+    field_factory=Fields,
+    site_shift=0.0,
 ):
+    if (field_factory is not Fields or site_shift) and (
+        record or probe is not None or segment is not None
+    ):
+        raise ValueError("Custom windings support metrics only")
     if instrument is not None and probe is None:
         raise ValueError("Missing sensor settings")
     if not (
@@ -160,7 +168,7 @@ def run(
     ):
         raise ValueError("Invalid friction, geometry, current or timing")
     start, goal, parked, kinds, props, sites = (
-        setup(c) if segment is None else segment.setup()
+        setup(c, site_shift) if segment is None else segment.setup()
     )
     adaptive = Approach(start, goal, 0.08 if segment is None else segment.mu)
     forward = (goal - start) / np.linalg.norm(goal - start)
@@ -168,7 +176,9 @@ def run(
     pos = np.vstack([start + c.offset * side, parked])
     initial = pos.copy()
     v = pos * 0
-    field = Fields(c.div, sites, c.gap, c.spacing, c.compact_winding, c.turn_pitch)
+    field = field_factory(
+        c.div, sites, c.gap, c.spacing, c.compact_winding, c.turn_pitch
+    )
     n = len(pos)
     idx = np.triu_indices(n, 1)
     mass = props[:, 2]
@@ -209,7 +219,9 @@ def run(
     moving = False
     max_active = 0
     # Copper volume from 20 C resistance and conductor cross-section.
-    heatcap = field.R * (0.0003 * 69.6e-6) ** 2 / 1.68e-8 * 8920 * 385
+    heatcap = (
+        field.R * getattr(field, "area", 0.0003 * 69.6e-6) ** 2 / 1.68e-8 * 8920 * 385
+    )
     frames = []
     events = {}
     energy = work = negative = distance = 0.0
@@ -462,18 +474,22 @@ def run(
         props=props.tolist(),
         start=start.tolist(),
         goal=goal.tolist(),
-        sites=sites.tolist(),
+        sites=field.sites.tolist(),
         layers=field.layers.tolist(),
         resistance=field.R,
-        windings=[
-            xy.tolist()
-            for xy in design(
-                c.div,
-                inset=reduced_inset(c.div) if c.compact_winding else 1.2,
-                resolution=32,
-                turn_pitch=c.turn_pitch,
-            )
-        ],
+        windings=(
+            []
+            if field_factory is not Fields
+            else [
+                xy.tolist()
+                for xy in design(
+                    c.div,
+                    inset=reduced_inset(c.div) if c.compact_winding else 1.2,
+                    resolution=32,
+                    turn_pitch=c.turn_pitch,
+                )
+            ]
+        ),
         events={label: round(at, 7) for label, at in events.items()},
         metrics=metrics,
         frames=frames,
