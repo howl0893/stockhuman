@@ -1,5 +1,7 @@
 # Engineering risks and assumptions
 
+**Current priorities.** The [system decision](decision-2026-12-29-system.md) ranks real force margin, winding construction and driver losses ahead of individual solver failures. Hold full-board spending.
+
 Use this register to decide which simulations are credible for a design review. Every row is open. The project has no hardware measurements. [First paired screens](decision-2026-12-29-feasibility.md) cover route selection, a combined load failure and height sensitivity. Update evidence and retirement criteria with each decision.
 
 [Integration update](decision-2026-12-29-integration.md) leaves four specific failures open. Assisted launch still stalls at 3.2 mm, a tracking outage can leave the piece between squares, capture ranking can shift the interference failure to the next turn, and straight tile cuts intersect winding copper.
@@ -16,8 +18,10 @@ Use this register to decide which simulations are credible for a design review. 
 | Sensing · CTL-1, IDLE-1 | [Timing study](cordless.md) assumes a known initial fix. 16 ms sampling plus 16 ms delay passed 4/16 | Demonstrate field rejection, accurate acquisition and closed-loop operation with delayed, biased and missing readings |
 | Gap · MECH-1, TOL-1 | [Stack](enclosure.md) leaves 0.5 mm above 2.2 mm finish and wood at nominal gap | Bound copper depth, glide, recess and local flatness. Recheck across seams and measured wear |
 | Routing · ELE-1 | [Spacing screen](decision-2026-12-29-review.md) omits board-level escape and switch topology | Feasible returns and signed concurrent connectivity under hot resistance, coupling and registration variation |
-| Selectivity · SEL-1/2, MOV-1, STB-1 | Two seeds on one opening do not establish a usable envelope | Extend matched plans, check convergence, extreme masses, friction and independent validation cases |
-| Storage · PLAN-1, GAME-1 | Side-only parking has 16 slots. Accessibility shrinks with use | Demonstrate high capture counts, recovery, promotion policy, undo and reset or document assistance |
+| Selectivity · SEL-1/2, MOV-1, STB-1 | [Three terminal games](../results/game_review.csv) all stop on parked reserve with standard control. The heavy-piece boost fails light-pawn support | Extend matched plans, check convergence, extreme masses, friction and independent validation cases |
+| Storage · PLAN-1, GAME-1 | All three stress games need more than 16 capture slots. Full-rim geometry clears all three | Demonstrate high capture counts, recovery, promotion policy, undo and reset or document assistance |
 | Supply · PWR-1/2, THM-1/2 | Precharged buffer, assumed response, no fault coast | Compare repeated pulses, protection, independent heating bounds and post-trip state |
 | Product · BAT-1/2, FORM-1, PACK-1, ACT-1 | [Duty estimates](cordless.md), zero spare depth at 25 mm, sound unmeasured | Integrated workload and packaging review, service and acoustic tests after authorization |
-| Cost · M3.9 | [Cost model](architecture.md) omits sensing, yield and integration | Comparable complete cost ranges and sensitivity to process assumptions |
+| Construction · SYS-1 | [Winding footprint](system-evidence.md) exceeds a reference assembly line short dimension. Straight cuts interrupt coils | Supplier-supported assembly process, feed and probe escape and accepted repeat-cell DRC |
+| Driver loss · ELE-1, THM-1 | [Banked conduction](../results/system_network.csv) exceeds earlier peak driver allowance | Signed current trace, switch isolation, heat and short-circuit response on a representative module |
+| Cost · COST-1 | [Budget](system-evidence.md) includes provisional yield, assembly, electronics and material allowances | Quote equivalent builds, identify instrumentation gaps, agree ceiling and include nonrecurring costs |

@@ -2,6 +2,8 @@
 
 A sparse board can use fewer switches but demand more energy or fail to launch. A capture lane changes the whole board envelope. Compare alternatives at the same driver limits before pursuing layout.
 
+See the [current system and cost review](system-evidence.md) for complete-board estimates. The initial comparison below preserves earlier assumptions.
+
 ## Initial screen
 
 The [24 cost scenarios](../results/architecture.csv) estimate **sensitivity only**. The following arbitrary USD inputs make tradeoffs reproducible without vendor quotes. Assume $100 per 400 mm square at eight winding layers, proportional to area and winding layers, $0.25 per switched site and $6 per independent current output. Replace them using the arguments of [rows](../simulation/economics.py). These figures omit extra routing layers, drivers beyond the model, sensing, return paths, thermal management, panel yield, labor, enclosure, tax and shipping. They are unsuitable as a product budget.

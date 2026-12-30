@@ -10,6 +10,8 @@ Air-core planar windings and axially aligned disc magnets are the baseline. Comp
 
 Use [piece-specific profiles](docs/pieces.md) for mass, height, support footprint and swept clearance. Test both naturally varied weights and low ballast. Keep the final shape, weight and material choices open.
 
+The [preliminary architecture](docs/decision-2026-12-29-system.md) uses a 784-site full rim as the autonomous inventory reference and a 670-site assisted alternative. Neither configuration has passed integrated verification. [Computational gates](docs/roadmap.md) separate experiment decisions from product acceptance.
+
 ## Verification matrix
 
 | ID | Provisional requirement | Evidence needed |
@@ -28,7 +30,9 @@ Use [piece-specific profiles](docs/pieces.md) for mass, height, support footprin
 | SEN-4 | Inhibit drive before first fix and on stale or ambiguous tracking. Require independent rest and state verification to restart | [Loss and resumption](docs/sensing.md), wrong-fix injection and residual travel |
 | SEN-5 | Include readout hardware, duty, routing and calibration in power, cost, thickness and timing budgets | [Architecture screen](results/sense_costs.csv), [readout schedules](results/sense_readout.csv), integrated M3 review |
 | ACT-1 | Demonstrate quiet operation with no visible mechanism | Set a listening target before M5. Compare matched room background, manual slide and automated move at 1 m with spectrum and listener notes |
-| GAME-1 | Support legal turns, blocked knights, captures, castling, en passant and promotion with explicit storage or manual assistance policy | [M2 routing and opening evidence](docs/sequences.md), [40-ply coverage trials](results/perimeter_trials.csv), M6 recovery and M7 complete physical games |
+| GAME-1 | Support legal turns, blocked knights, captures, castling, en passant and promotion with explicit storage or manual assistance policy | [M2 routing and opening evidence](docs/sequences.md), [40-ply coverage trials](results/perimeter_trials.csv), [terminal stress games](results/game_review.csv), M6 recovery and M7 complete physical games |
+| SYS-1 | Before scaling, demonstrate a routable winding and readout cell with signed drive, fault isolation and accepted manufacturing rules | [Switch count and loss](results/system_network.csv), DRC report, supplier stack and measured module |
+| COST-1 | Bound initial cash exposure separately from complete board cost. Obtain an owner ceiling before committing to scale | [Experiment allowances](results/system_prototype.csv), [quantity and yield cases](results/system_cost.csv), equivalent quotes, tooling and rework |
 | MECH-1 | Preserve glide, gap and manual handling across the usable surface and tile seams | [Strip stiffness](results/stiffness.csv), [seam screen](results/seams.csv), M4 finish coupons, M7 flatness map and repeated wear trials |
 
 Treat 99/100 as a screening rule. Report sample counts and uncertainty separately from any reliability claim. The proposed 60 mN forward and 10 mN neighbor targets are diagnostics. Net acceleration and available friction determine motion. A positive restart margin alone cannot satisfy MOV-1.
