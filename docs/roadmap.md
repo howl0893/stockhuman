@@ -22,7 +22,7 @@ The project can fail through poor launch, excessive drift, impossible routing or
 | M2.3 | Versioned [JSON replays](replay.md) and standalone build | Add measured-source metadata, timestamps and missing-data handling before hardware integration |
 | M2.4 | Three.js board, five cameras, selectable pieces, copper layers and field displays | Preserve coasting and smooth pacing as secondary preferences within validated limits |
 | M2.5 | Synchronized plots, overlays, comparison and event jumps | Add measured-versus-estimated telemetry when real data exists |
-| M2.6 | 35 original replays plus 28 additions, [adaptive trials and paired latency checks](adaptive.md) | Extend to realistic sensing and thermal workloads |
+| M2.6 | 35 original replays plus 31 additions, [adaptive trials and paired latency checks](adaptive.md) | Extend to realistic sensing and thermal workloads |
 | M2.7 | [Persistent physics](sequences.md), cumulative heat, recorded failures, PGN mainlines and leg navigation | Verify longer games, bounded memory and recovery from interrupted transfers |
 | M2.8 | [Chess planning](sequences.md) with swept clearances, temporary relocation, castling, storage and en passant geometry | Compare curved and segmented paths. Exercise reserve inventory, undo and resets |
 | M2.9 | [Cordless model](cordless.md), 112 electrical and timing cases, reduced workloads, Power lab and three opening cross-checks | Fit discharge curves, refine supply transients, benchmark compute and sensing, simulate startup, sleep and faults |
@@ -37,6 +37,15 @@ The immediate decision is whether our actuator, sensing and construction assumpt
 2. **B · Establish construction limits.** Translate wood, finish, recess, glide, sensor and copper depth into gap. Sweep the narrow queen in both directions. Carry 25 and 30 mm envelopes, with 20 and 35 mm sensitivity cases.
 3. **C · Establish sensing plausibility.** Estimate position from simulated magnetic readings while current flows. Quantify error, bias, saturation, latency and dropout. Follow with closed-loop tests.
 4. **D · Maintain evidence throughout.** Keep reproducible manifests, CI, diagnostic replay, the risk register and a recurring Motion Lab usability check alongside each investigation.
+
+### Current review
+
+[Integrated simulations](decision-2026-12-29-integration.md) cover signed-offset launch, magnetic feedback, a latched tracking fault, bank switching, capture forecasts, seam intersections and strip stiffness. Keep assisted launch, magnetic sensing and ranked storage experimental. TOL-1, SEL-2 and complete-game reliability remain open.
+
+1. At 3.2 mm compare feasible launch headings with current slew, torque and parked-force constraints. Test new seeds and mixed masses before changing the mechanical stack.
+2. Evaluate off-grid height calibration, moving neighbors, current measurement error and scan skew. Require identity and rest verification before automatic recovery.
+3. Compare switch resistance, dead time, off-state paths and staggered seams against an uninterrupted winding assembly. Map differential deflection separately from total sag.
+4. Replay the seed-42 Nf8 reserve violation from the previous capture boundary. Compare multiple forecasts, then test high storage occupancy. Repeat with finite supply response.
 
 ### First increment review
 

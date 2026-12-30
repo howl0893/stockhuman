@@ -10,6 +10,12 @@ Open the [offline lab](../Stockhuman.html). **Experience** keeps attention on th
 - **62–63** compare the same 2.7 mm gap under two loads. Inspect the stall warning and speed. The stress case also changes friction and offset. See the [controlled comparisons](decision-2026-12-29-feasibility.md) for isolated factors.
 - **48** adds *Sensor error · offline* to Telemetry. Python estimates XY every 8 ms with a 12.5 mm probe pitch and 5% residual interference. The plot connects samples. A dash between samples means no estimate at that frame. The estimate did not control the motion.
 
+### Inspect starting force and magnetic feedback
+
+- **63 and 64** share the same 28 g load, offset, seed and 2.7 mm gap. Compare Speed and Copper loss to see when launch assistance breaks static friction.
+- **65** uses delayed magnetic position estimates in the control loop. Select *Observation age* to inspect elapsed time since acquisition of the last delivered sample. *Validation & comparison* reports accepted-fit error, clipped readings and rejections. The [integration study](decision-2026-12-29-integration.md) explains why this differs from the offline overlay in 48.
+- **66** injects an 80 ms interruption. Click *CTL-1 lost tracking* at 0.427 s, then *Position recovered* inside Validation & comparison. At 0.496 s tracking has a fresh estimate. Drive remains inhibited. Watch the remaining travel and end error.
+
 ## Check the cordless design
 
 Open [Stockhuman.html](../Stockhuman.html) locally. The continuous 500 × 500 mm wood top includes a 50 mm sliding border. The 400 mm inlay and piece coordinates remain unchanged. In Engineering, enable Actuators to see actual grid extent. Use Board envelope and Seated view to compare 20, 25, 30 and 35 mm bodies with an 18 mm apparent edge. These controls change the exterior only. The 2D fallback cannot show depth.

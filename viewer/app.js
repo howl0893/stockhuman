@@ -50,6 +50,7 @@ const runs = [
   ...(await available("runs/review.json")),
   ...(await available("runs/matched.json")),
   ...(await available("runs/gap.json")),
+  ...(await available("runs/feedback.json")),
 ];
 let sequence = null,
   legs = [],
@@ -82,7 +83,8 @@ function add(r, i) {
     56: "Supply transients",
     58: "Matched routes",
     61: "Gap & load",
-    63: "Imported runs",
+    63: "Breakaway & sensing",
+    66: "Imported runs",
   };
   for (const id of ["scenario", "compare"]) {
     const menu = $(id);
@@ -149,6 +151,12 @@ signals.push([
   "Sensor error · offline",
   "mm",
   (f, r) => r.sensorSamples?.get(Math.round(f.t * 1000)) ?? null,
+]);
+signals.push([
+  "Observation age",
+  "ms",
+  (f) =>
+    f.observation?.stamp == null ? null : 1000 * (f.t - f.observation.stamp),
 ]);
 signals.forEach(([s], i) => option("signal", s, i));
 function playable(r) {
@@ -392,7 +400,10 @@ function show(k, single = null, auto = false) {
         : c.ring
           ? " including perimeter"
           : " · unpowered border");
-  const localization = signals.length - 1;
+  const localization = signals.length - 2;
+  $("signal").options[localization + 1].hidden = !run.tracking;
+  if (!run.tracking && signal === localization + 1)
+    $("signal").value = signal = 0;
   $("signal").options[localization].hidden = !run.localization;
   if (!run.localization && signal === localization)
     $("signal").value = signal = 0;
@@ -454,9 +465,28 @@ function show(k, single = null, auto = false) {
       row("Overshoot", fmt(m.overshoot) + " mm") +
       row("Reverse travel", fmt(m.backtrack) + " mm") +
       row("Continuous rest", fmt(m.continuousRest, 3) + " s");
+  if (run.tracking) {
+    const t = run.tracking;
+    $("outcome").innerHTML +=
+      row("Fit error · p95", fmt(t.p95, 3) + " mm") +
+      row("Clipped readings", fmt(t.clipped, 0)) +
+      row("Rejected fits", fmt(t.rejected, 0)) +
+      row("Longest data age", fmt(t.maxAge * 1000, 0) + " ms");
+    if (Number.isFinite(t.reacquired)) {
+      const btn = document.createElement("button");
+      btn.textContent = "Position recovered · " + fmt(t.reacquired, 3) + " s";
+      btn.onclick = () =>
+        seek(run.frames.findIndex((f) => f.t >= t.reacquired));
+      $("outcome").append(btn);
+    }
+  }
   $("params").replaceChildren();
   $("sensorNote").hidden = !run.localization;
-  for (const [k, v] of Object.entries({ ...c, ...(run.supplyModel || {}) })) {
+  for (const [k, v] of Object.entries({
+    ...c,
+    ...(run.supplyModel || {}),
+    ...(run.probe || {}),
+  })) {
     const d = document.createElement("div");
     d.className = "metric";
     const s = document.createElement("strong");
@@ -787,6 +817,16 @@ function render(refresh) {
   $("time").textContent = fmt(f.t, 3) + " s";
 
   $("metrics").innerHTML =
+    (f.observation
+      ? row(
+          "Feedback",
+          f.observation.enabled
+            ? "Tracking"
+            : f.observation.stamp == null
+              ? "Acquiring"
+              : "Drive inhibited",
+        )
+      : "") +
     inspect(f) +
     row(
       "Active sites",

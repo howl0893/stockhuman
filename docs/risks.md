@@ -2,6 +2,8 @@
 
 Use this register to decide which simulations are credible for a design review. Every row is open. The project has no hardware measurements. [First paired screens](decision-2026-12-29-feasibility.md) cover route selection, a combined load failure and height sensitivity. Update evidence and retirement criteria with each decision.
 
+[Integration update](decision-2026-12-29-integration.md) leaves four specific failures open. Assisted launch still stalls at 3.2 mm, a tracking outage can leave the piece between squares, capture ranking can shift the interference failure to the next turn, and straight tile cuts intersect winding copper.
+
 | Risk / requirements | Working assumption or failure | Evidence needed to retire |
 |---|---|---|
 | Sensing · CTL-1, IDLE-1 | [Timing study](cordless.md) assumes a known initial fix. 16 ms sampling plus 16 ms delay passed 4/16 | Demonstrate field rejection, accurate acquisition and closed-loop operation with delayed, biased and missing readings |

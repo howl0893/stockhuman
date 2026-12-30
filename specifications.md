@@ -18,13 +18,13 @@ Use [piece-specific profiles](docs/pieces.md) for mass, height, support footprin
 | SEL-1 | Each parked piece moves at most 0.5 mm at any time per move. Report residual drift and cumulative drift separately | M2 multi-body run and M5 tracking of every base |
 | SEL-2 | While parked, available static friction ≥1.5 times resultant lateral force, including unpowered endpoints | M1–M3 force margins, M4 measured friction bounds and M5 correlation |
 | STB-1 | No contact loss, tipping, collisions or uncontrolled launches | M2 contact and torque checks, M5 video and fault tests |
-| TOL-1 | Meet motion targets at nominal gap and +0.5 mm, both directions, with measured mass, finish and alignment variation | [Gap and load study](results/gap_motion.csv), M4 material measurements and M5 shims |
+| TOL-1 | Meet motion targets at nominal gap and +0.5 mm, both directions, with measured mass, finish and alignment variation | [Gap and load study](results/gap_motion.csv), [assisted breakaway](results/breakaway.csv), M4 material measurements and M5 shims |
 | ELE-1 | Independently regulate all required signed currents within measured hot resistance, supply, switching and slew limits | [Winding and transient review](docs/decision-2026-12-29-review.md), M3 circuit model and M5 current traces |
 | THM-1 | Survive repetitive moves, reset workload and stuck-command faults within documented component, adhesive and touch-temperature limits | Set limits before hardware release. M3 thermal model and M5 instrumented soak |
-| CTL-1 | Detect manual moves, verify arrival, de-energize on ambiguous state or timeout, recover without losing game state | M6 replay and injected fault logs |
+| CTL-1 | Detect manual moves, verify arrival, de-energize on ambiguous state or timeout, recover without losing game state | [Magnetic feedback and outage study](results/feedback.csv), M6 replay and injected fault logs |
 | ACT-1 | Demonstrate quiet operation with no visible mechanism | Set a listening target before M5. Compare matched room background, manual slide and automated move at 1 m with spectrum and listener notes |
 | GAME-1 | Support legal turns, blocked knights, captures, castling, en passant and promotion with explicit storage or manual assistance policy | [M2 routing and opening evidence](docs/sequences.md), [40-ply coverage trials](results/perimeter_trials.csv), M6 recovery and M7 complete physical games |
-| MECH-1 | Preserve glide, gap and manual handling across the usable surface and tile seams | M4 finish coupons, M7 flatness map and repeated wear trials |
+| MECH-1 | Preserve glide, gap and manual handling across the usable surface and tile seams | [Strip stiffness](results/stiffness.csv), [seam screen](results/seams.csv), M4 finish coupons, M7 flatness map and repeated wear trials |
 
 Treat 99/100 as a screening rule. Report sample counts and uncertainty separately from any reliability claim. The proposed 60 mN forward and 10 mN neighbor targets are diagnostics. Net acceleration and available friction determine motion. A positive restart margin alone cannot satisfy MOV-1.
 
@@ -38,7 +38,7 @@ Treat 99/100 as a screening rule. Report sample counts and uncertainty separatel
 | VIS-1 | Offline replay at independent playback rates, raw step inspection, load/save, synchronized telemetry and event navigation | [Viewer workflow and schema](docs/replay.md) and catalog tests |
 | VIS-2 | Keep Experience playback separate from Engineering. Provide validation and comparison alongside inspection. Label illustrative fields and amplified displacement | Desktop WebGL review. Live telemetry and measured overlays remain future work |
 | SEQ-1 | Carry actual positions, identities, friction memory, coil heat and cumulative loss between verified rest boundaries. Commit only verified turns | [Continuity and fault tests](tests/test_sequences.py) and [opening trials](results/openings.csv) |
-| PLAN-1 | Distinguish legal moves, geometric candidates, completed legs and confirmed turns. Keep all pieces within 2 mm of assigned squares or storage on commit | [Geometry](results/routes.csv), [return comparisons](results/alternatives.csv) and replay 44. [Matched capture routes](results/matched.csv). Full-game recovery open |
+| PLAN-1 | Distinguish legal moves, geometric candidates, completed legs and confirmed turns. Keep all pieces within 2 mm of assigned squares or storage on commit | [Geometry](results/routes.csv), [return comparisons](results/alternatives.csv) and replay 44. [Matched capture routes](results/matched.csv). [Storage forecasts](results/storage_rank.csv). Full-game recovery open |
 | VIS-3 | Navigate SAN and physical steps independently. Identify source, cumulative loss, winding temperature and first fault | [Sequence replay guide](docs/replay.md), runs 39–46 |
 | REL-1 | Report leg, ply, sequence and unassisted game completion separately. Preserve failures and publish sampling assumptions | [Paired direction and latency trials](docs/adaptive.md). No complete game verification yet |
 
@@ -56,7 +56,7 @@ A player should be able to set the wooden board down and play offline without a 
 | FORM-1 | Explore 20 mm, prefer 25 mm, carry 30 mm and 35+ mm alternatives, visible edge 15–20 mm | [Stack and balance](results/packaging.csv). Verify structural and magnetic tolerances, mass, touch comfort and portability |
 | PACK-1 | Concealed serviceable pack replaceable from below without disturbing the playing surface. Preserve protection, separation and expansion space | [Placement and coupling](docs/enclosure.md). Require independent safety, EMI, thermal and service reviews before release |
 | THM-2 | Prefer silent passive cooling. Check surface, cell, processor, windings, board and driver temperatures in play, idle, charging and faults | [Power model](docs/cordless.md). Set material and component limits and verify against measured hot spots later |
-| VIS-4 | Distinguish battery-coupled motion, reduced workload estimates and legacy traces. Display limits and support event jumps | [Motion Lab](docs/replay.md) runs 47–63 and Power lab. No measured data |
+| VIS-4 | Distinguish battery-coupled motion, reduced workload estimates and legacy traces. Display limits and support event jumps | [Motion Lab](docs/replay.md) runs 47–66 and Power lab. No measured data |
 
 ## Next decision
 

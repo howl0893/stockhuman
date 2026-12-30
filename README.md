@@ -2,7 +2,7 @@
 
 Can a wooden chessboard quietly move one piece through a crowded position while every other piece stays put? This repository is for people testing the magnetic, mechanical and control assumptions behind that question.
 
-**M1–M3 · [Routes, construction and sensor accuracy](docs/decision-2026-12-29-feasibility.md).** The full rim completed the 40-ply line with a different storage plan. Higher load, friction and offset together exposed stalls. [Open Motion Lab](Stockhuman.html) locally and compare 60 with 61, then 62 with 63. See the [viewer guide](docs/replay.md).
+**M1–M3 · [Breakaway and magnetic feedback](docs/decision-2026-12-29-integration.md).** The assisted 28 g queen passed 12/12 signed-offset simulations at 2.7 mm and 0/12 at 3.2 mm. [Open Motion Lab](Stockhuman.html) locally. Compare 63 and 64, then inspect tracking loss in 66. See the [viewer guide](docs/replay.md).
 
 [Power and runtime](docs/cordless.md) depend strongly on idle computation and peak current. [The enclosure study](docs/enclosure.md) finds no spare depth at 25 mm. All evidence is simulated. Full games, protected battery integration, thermal behavior and manufacturing feasibility remain open. Keep purchases and fabrication on hold through [M3 review](docs/roadmap.md).
 
