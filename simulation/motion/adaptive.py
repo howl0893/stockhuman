@@ -69,13 +69,38 @@ class Approach:
             rows.append(F[1:, :2].reshape(-1, len(field.sites)) * 0.35)
             rhs.append(-0.35 * pair[1:].ravel())
         dist = np.linalg.norm(field.sites - x, axis=1)
-        ids = np.argsort(dist, kind="stable")[: c.channels]
+        boost = c.launch and self.stall >= 0.024 and abs(speed) < 10 and remaining > 6
+        priority = dist
+        if boost:
+            heading = e + np.clip(across, -0.6, 0.6) * d
+            gradient = heading / np.linalg.norm(heading) @ F[0, :2] + 0.16 * F[0, 2]
+            priority = -abs(gradient)
+        ids = np.argsort(priority, kind="stable")[: c.channels]
+        if c.banks:
+            order = np.argsort(priority, kind="stable")
+            _, first = np.unique(field.bank[order], return_index=True)
+            ids = order[np.sort(first)]
         M = np.vstack(rows)[:, ids]
         penalty = 1.8 + (dist[ids] / 23) ** 4
         I = np.zeros(len(field.sites))
-        I[ids] = np.linalg.solve(
-            M.T @ M + np.diag(penalty**2), M.T @ np.concatenate(rhs)
-        )
+        if not boost:
+            I[ids] = np.linalg.solve(
+                M.T @ M + np.diag(penalty**2), M.T @ np.concatenate(rhs)
+            )
+        else:
+            # Maximize projected force plus estimated friction relief.
+            # Fix saturated outputs, then redistribute the remaining L2 budget.
+            free = ids
+            while len(free):
+                gain = gradient[free]
+                budget = max(0, 17 / field.R - I @ I)
+                currents = gain * np.sqrt(budget) / max(np.linalg.norm(gain), 1e-12)
+                saturated = abs(currents) > c.limit
+                if not saturated.any():
+                    I[free] = currents
+                    break
+                I[free[saturated]] = np.sign(currents[saturated]) * c.limit
+                free = free[~saturated]
         I *= min(
             1,
             c.limit / max(abs(I).max(), 1e-10),

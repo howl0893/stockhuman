@@ -52,6 +52,8 @@ class Config:
     miss: float = 0.0
     field_scale: float = 1.0
     turn_pitch: float = 0.475
+    launch: bool = False
+    banks: bool = False
 
 
 def setup(c):
@@ -116,7 +118,7 @@ def drive(c, actual, request, R, emf, rail=None):
     return actual + np.clip(step, lo, hi)
 
 
-def run(c, record=True, segment=None, diagnostics=False, link=None):
+def run(c, record=True, segment=None, diagnostics=False, link=None, probe=None):
     if not (
         0 < c.kinetic <= c.static
         and 0 <= c.miss < 1
@@ -142,6 +144,7 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
         and c.channels > 0
         and (not c.watchdog or c.strategy == "adaptive")
         and (c.strategy != "adaptive" or c.feedback in ("sampled", "ideal"))
+        and (not c.banks or (c.strict and c.channels == 9 and c.strategy == "adaptive"))
         and c.gap > 0
         and c.inductance > 0
     ):
@@ -163,7 +166,22 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
     us = np.full(n, c.park, dtype=float)
     us[0] = c.static
     uk = np.minimum(us * 0.95, c.kinetic)
-    state = Sensor(c)
+    if probe is not None:
+        from .magnetic import Tracker
+
+        if (
+            segment is not None
+            or c.feedback != "sampled"
+            or c.strategy != "adaptive"
+            or c.div != 3
+            or c.compact_winding
+        ):
+            raise ValueError(
+                "Magnetic feedback requires an isolated dense adaptive trial"
+            )
+        state = Tracker(c, probe, field, start, goal, parked)
+    else:
+        state = Sensor(c)
     next_control = 0
     I = np.zeros(len(sites))
     request = I.copy()
@@ -197,12 +215,17 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
         t = k * dt
         ref = reference(t, c.duration, start, goal, c.strategy)
         pair, dist = permanent(pos, idx)
-        plan_x, plan_v = state.read(t, pos[0], v[0])
+        if probe is not None:
+            plan_x, plan_v = state.read(t, pos, I)
+        else:
+            plan_x, plan_v = state.read(t, pos[0], v[0])
         if t >= next_control - 1e-9:
             next_control += c.control
             est = ref[0] if c.feedback == "open" else plan_x
             p_est = permanent(np.vstack([est, parked]), idx)[0]
-            if c.strategy == "adaptive":
+            if probe is not None and not state.ready:
+                request[:] = 0
+            elif c.strategy == "adaptive":
                 request = adaptive.update(
                     t, c, field, props, ref, (plan_x, plan_v), parked, p_est
                 )
@@ -212,6 +235,8 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
                 )
             if abs(t - 0.5 * c.duration) < 0.5 * c.dropout:
                 request[:] = 0
+        if probe is not None and not state.ready:
+            request[:] = 0
         B = field.coils(pos)
         if c.field_scale != 1:
             B *= c.field_scale
@@ -225,6 +250,10 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
             incoming = np.flatnonzero(~occupied & (np.abs(request) > 1e-8))
             order = incoming[np.argsort(-abs(request[incoming]), kind="stable")]
             applied[order[slots:]] = 0
+            if c.banks:
+                applied[
+                    incoming[np.isin(field.bank[incoming], field.bank[occupied])]
+                ] = 0
         newI = (
             drive(c, I, applied, R, emf)
             if link is None
@@ -305,6 +334,8 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
                 events.setdefault(key, t)
                 if key.startswith("STB"):
                     fatal = key
+        if probe is not None and state.fault:
+            events.setdefault("CTL-1 lost tracking", t)
         if link and link.pack.fault:
             fatal = "PWR-1 " + link.pack.fault
             events.setdefault(fatal, t)
@@ -343,6 +374,7 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
                     error=error,
                     drift=neighbor,
                     **({"battery": link.last} if link else {}),
+                    **({"observation": state.snapshot(t)} if probe is not None else {}),
                 )
             )
         if last:
@@ -403,6 +435,11 @@ def run(c, record=True, segment=None, diagnostics=False, link=None):
         )
     return dict(
         **({"supplyModel": asdict(link.pack.spec)} if link else {}),
+        **(
+            {"probe": asdict(probe), "tracking": state.summary()}
+            if probe is not None
+            else {}
+        ),
         schema="stockhuman/1",
         config=asdict(c) | ({"ring": True} if c.halo else {}),
         pieces=kinds,

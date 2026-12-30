@@ -28,9 +28,9 @@ def field(probes, positions, height):
     return np.interp(d, *curve(height)).sum(axis=1)
 
 
-def transfer(probes, sites, layers, resolution=96):
+def transfer(probes, sites, layers, resolution=96, turn_pitch=0.475):
     """Midpoint Biot–Savart Bz in mT/A, with the local return included."""
-    mid, dl, _ = circuit(3, resolution=resolution)
+    mid, dl, _ = circuit(3, resolution=resolution, turn_pitch=turn_pitch)
 
     @lru_cache(None)
     def response(dx, dy, l):

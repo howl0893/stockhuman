@@ -119,7 +119,7 @@ class Layout:
         self.radius = {k: pieces(v, profile)[0, 1] / 2 for k, v in self.kind.items()}
         self.stored = {}
 
-    def plan(self, board, move, direct_storage=False):
+    def plan(self, board, move, direct_storage=False, storage_rank=0):
         if not board.is_valid() or not board.is_legal(move) or board.chess960:
             raise ValueError("Illegal or unsupported move")
         if move.promotion:
@@ -200,6 +200,9 @@ class Layout:
                 slots = [p for p, ok in zip(slots, sight) if ok] or slots
             for p in slots:
                 path = route(xy, self.radius, victim, p, self.ring)
+                if path and storage_rank:
+                    storage_rank -= 1
+                    continue
                 if path:
                     add(victim, path, "store")
                     stored[victim] = p.tolist()

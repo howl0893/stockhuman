@@ -135,7 +135,10 @@ def simulate(
     link=None,
     plan_hook=None,
     record_plies=None,
+    rank_storage=False,
 ):
+    if rank_storage and (plan_hook or direct_storage):
+        raise ValueError("Choose a single storage policy")
     if not moves:
         raise ValueError("Empty sequence")
     board = board.copy()
@@ -153,7 +156,14 @@ def simulate(
         history.append(item)
         try:
             plan = lambda: l.plan(board, m, direct_storage)
-            legs, occ, stored = plan_hook(len(history), plan) if plan_hook else plan()
+            if rank_storage and board.is_capture(m):
+                from .storage import choose
+
+                (legs, occ, stored), item["candidates"] = choose(w, board, m)
+            else:
+                legs, occ, stored = (
+                    plan_hook(len(history), plan) if plan_hook else plan()
+                )
             item["planned"] = len(legs)
             w.initial = l.xy.copy()
             w.drift = 0.0
@@ -200,6 +210,7 @@ def simulate(
             smallFirst=small_first,
             recenter=recenter,
             directStorage=direct_storage,
+            rankStorage=rank_storage,
         ),
         moves=history,
         metrics=dict(
@@ -230,7 +241,9 @@ def main():
     p.add_argument("--small-first", action="store_true")
     p.add_argument("--battery-wh", type=float)
     p.add_argument("--soc", type=float, default=1.0)
-    p.add_argument("--direct-storage", action="store_true")
+    storage = p.add_mutually_exclusive_group()
+    storage.add_argument("--direct-storage", action="store_true")
+    storage.add_argument("--rank-storage", action="store_true")
     p.add_argument("--recenter", action="store_true")
     perimeter = p.add_mutually_exclusive_group()
     perimeter.add_argument("--no-ring", action="store_true")
@@ -262,6 +275,7 @@ def main():
         small_first=a.small_first,
         recenter=a.recenter,
         direct_storage=a.direct_storage,
+        rank_storage=a.rank_storage,
         link=link,
     )
     with a.output.open("x") as f:

@@ -51,6 +51,7 @@ class Fields:
         self.spacing = spacing
         self.sites = sites
         i, j = np.rint(sites.T * div / 50).astype(int)
+        self.bank = 3 * (i % 3) + j % 3
         self.layers = (i + j) % 2 if compact else 2 * (i % 2) + j % 2
 
     def coils(self, pos):

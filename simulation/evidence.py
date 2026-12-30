@@ -1,4 +1,4 @@
-"""Fingerprint source, inputs and evidence. Run after regenerating the three studies."""
+"""Fingerprint source, inputs and evidence. Run after regenerating the studies."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -8,6 +8,15 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "results/review_manifest.json"
 STUDIES = {
+    "simulation.motion.launch": dict(seeds=[42, 43, 71], tables=["breakaway"]),
+    "simulation.motion.authority": dict(tables=["authority"]),
+    "simulation.motion.storage_study": dict(
+        seeds=[42, 43, 71, 1701], tables=["storage_rank"]
+    ),
+    "simulation.motion.feedback_study": dict(
+        seeds=[42, 43, 71], tables=["feedback"], catalog="feedback"
+    ),
+    "simulation.construction": dict(tables=["seams", "stiffness"]),
     "simulation.motion.matched": dict(
         seeds=[42, 43], tables=["matched"], catalog="matched"
     ),
@@ -33,7 +42,7 @@ def manifest():
             paths.extend(
                 catalog.parent / r["file"] for r in json.loads(catalog.read_text())
             )
-        else:
+        elif "input" in item:
             paths.extend(ROOT / item[k] for k in ("input", "trace"))
     return dict(
         source="simulation",
